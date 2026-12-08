@@ -1297,6 +1297,32 @@ def run_form(name, tracks):
         refresh_seat()
 
 
+def toggle_playback():
+    """Pause or resume the current song. This does not skip, restart, or end a sit."""
+    proc = LOCAL.get("proc")
+    local_alive = proc is not None and proc.poll() is None
+    if MODE["value"] == "local" or local_alive:
+        paused = mpv_get("pause") is True
+        return mpv_command(["set_property", "pause", not paused])
+    source = ACTIVE.get("source") or ""
+    bus = ""
+    if source == "apple":
+        bus = next(iter(apple_buses()), "")
+    elif source == "spotify" or spotify_running():
+        bus = SPOTIFY_BUS
+    if not bus:
+        return False
+    try:
+        status = bus_get(bus, "PlaybackStatus")
+    except (subprocess.SubprocessError, json.JSONDecodeError, OSError, TypeError):
+        return False
+    if not isinstance(status, str):
+        return False
+    verb = "Pause" if status == "Playing" else "Play"
+    result = bus_call(bus, verb)
+    return bool(result) and result.returncode == 0
+
+
 def move_within(kind):
     """Back, restart or next, from the sitting controls."""
     if kind not in ("back", "restart", "next"):
@@ -1909,6 +1935,9 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self.json_response(result)
             return
+        if path == "/pause":
+            self.json_response({"ok": bool(toggle_playback())})
+            return
         if path == "/move":
             try:
                 payload = json.loads(raw.decode() or "{}")
@@ -2034,7 +2063,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if path in ("/web/series.js", "/web/field.js", "/web/awakening.js"):
+        if path in ("/web/series.js", "/web/field.js", "/web/awakening.js", "/web/spacebar.js"):
             file = ROOT / "web" / path.rsplit("/", 1)[-1]
             if not file.is_file():
                 self.send_error(404)

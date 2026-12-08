@@ -473,6 +473,16 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     color: rgba(247, 237, 212, 0.9); border-color: rgba(230, 201, 138, 0.42);
   }
   #account .setting-line + h3 { margin-top: 0.15rem; }
+  #spacebar-toggle {
+    appearance: none; width: 100%; min-height: 3rem; margin: 0.35rem 0 0.15rem;
+    border: 0; background: transparent; cursor: pointer; text-align: left;
+    font: inherit; font-size: 0.98rem; letter-spacing: 0.04em;
+    color: rgba(230, 201, 138, 0.62); padding: 0.45rem 0;
+  }
+  #spacebar-toggle[aria-pressed="false"] {
+    text-decoration: line-through; text-decoration-color: rgba(230, 201, 138, 0.45);
+  }
+  #spacebar-toggle:focus-visible { outline: 1px solid rgba(230, 201, 138, 0.7); outline-offset: 3px; }
   .motion-block { display: flex; flex-direction: column; gap: 0.85rem; }
   .motion-note, .motion-guide {
     margin: 0; font-size: 0.88rem; line-height: 1.45; color: rgba(243, 230, 200, 0.62);
@@ -975,6 +985,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
         <button class="quiet" type="button" id="practice-erase-yes">Erase</button>
       </div>
     </div>
+        <button type="button" id="spacebar-toggle" aria-pressed="true" aria-label="Spacebar pauses and resumes the sit">spacebar</button>
         <div class="motion-block">
           <p class="motion-note">For intermediate and advanced students.</p>
           <div class="motion-row">
@@ -1268,6 +1279,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   <button type="button" data-move="restart" aria-label="Start this song again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></svg></button>
   <button type="button" data-move="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l9 6-9 6z"/></svg></button>
 </div>
+<script src="/web/spacebar.js"></script>
 <script src="/web/series.js"></script>
 <script src="/web/field.js"></script>
 <script src="/web/awakening.js"></script>
@@ -4045,6 +4057,38 @@ addEventListener("keydown", (event) => {
     endSitting();
   }
 });
+addEventListener("keydown", async (event) => {
+  if (!window.YantraSpacebar || !window.YantraSpacebar.allow(event)) return;
+  let acted = false;
+  if (typeof window.yantraSpacebarPress === "function") {
+    try { acted = await window.yantraSpacebarPress(); } catch (e) { acted = false; }
+  } else if (window.YantraSpacebar.claim()) {
+    try {
+      const response = await fetch("/pause", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const data = await response.json().catch(() => null);
+      acted = !!(response.ok && data && data.ok);
+    } catch (e) { acted = false; }
+  } else {
+    acted = true;
+  }
+  if (acted) event.preventDefault();
+});
+(function () {
+  const button = document.getElementById("spacebar-toggle");
+  if (!button || !window.YantraSpacebar) return;
+  function paint() {
+    button.setAttribute("aria-pressed", String(window.YantraSpacebar.enabled()));
+  }
+  paint();
+  button.addEventListener("click", () => {
+    window.YantraSpacebar.setEnabled(!window.YantraSpacebar.enabled());
+    paint();
+  });
+})();
 let wake = 0;
 // A mouse move or a tap shows End sitting for a moment.
 function rouse() {
