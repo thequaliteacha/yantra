@@ -453,18 +453,18 @@ function gatePage(note) {
 <link rel="apple-touch-icon" href="/web/icons/apple-touch-icon.png" sizes="180x180">
 <title>Yantra Meditation</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #05040a; color: #f3e6c8; }
+  html, body { margin: 0; height: 100%; background: #05040a; color: #d6aa60; }
   body { display: flex; align-items: center; justify-content: center; padding: 1.5rem; box-sizing: border-box;
          font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
          background: radial-gradient(ellipse at center, #120e1c, #05040a 70%); }
   form { width: min(22rem, 100%); display: flex; flex-direction: column; gap: 1rem; text-align: center; }
-  h1 { font-weight: 500; font-size: clamp(2rem, 8vw, 2.8rem); margin: 0 0 1.4rem; color: #f7edd4; }
+  h1 { font-weight: 500; font-size: clamp(2rem, 8vw, 2.8rem); margin: 0 0 1.4rem; color: #e4b86a; }
   input { font: inherit; font-size: 1.15rem; text-align: center; padding: 0.9rem; background: rgba(5, 4, 10, 0.6);
-          color: #f7edd4; border: 1px solid rgba(230, 201, 138, 0.45); border-radius: 0; }
-  input::placeholder { color: rgba(232, 204, 146, 0.45); }
+          color: #e4b86a; border: 1px solid rgba(230, 201, 138, 0.45); border-radius: 0; }
+  input::placeholder { color: rgba(228, 184, 106, 0.72); }
   button { font: inherit; font-size: 1.1rem; letter-spacing: 0.08em; padding: 0.95rem; cursor: pointer;
-           background: transparent; color: #f7edd4; border: 1px solid rgba(230, 201, 138, 0.8); }
-  p { min-height: 1.4rem; margin: 0; color: rgba(232, 204, 146, 0.8); font-size: 0.95rem; line-height: 1.5; }
+           background: transparent; color: #e4b86a; border: 1px solid rgba(230, 201, 138, 0.8); }
+  p { min-height: 1.4rem; margin: 0; color: rgba(228, 184, 106, 0.8); font-size: 0.95rem; line-height: 1.5; }
 </style></head><body>
 <form method="post" action="/enter">
   <h1>Yantra Meditation</h1>

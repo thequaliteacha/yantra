@@ -146,7 +146,7 @@
       '<path d="' + d + '" fill="none" stroke="#e6c98a" stroke-width="' + thick.toFixed(2) +
       '" stroke-linecap="round" opacity="0.9"/>' +
       '<circle cx="' + tip[0].toFixed(2) + '" cy="' + tip[1].toFixed(2) + '" r="' + (2.2 + rnd()).toFixed(2) +
-      '" fill="#f3e6c8" opacity="0.85"/>';
+      '" fill="#d6aa60" opacity="0.85"/>';
     return svgShell(inner, { aura: aura, size: size });
   }
 
@@ -165,7 +165,7 @@
       const qx = 50 + Math.cos(ang - 0.55) * (petalLen * 0.45);
       const qy = 50 + Math.sin(ang - 0.55) * (petalLen * 0.45);
       paths += '<path d="M50 50 Q ' + px.toFixed(1) + " " + py.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1) +
-        " Q " + qx.toFixed(1) + " " + qy.toFixed(1) + ' 50 50" fill="rgba(243,230,200,' + (0.08 + rnd() * 0.06).toFixed(3) +
+        " Q " + qx.toFixed(1) + " " + qy.toFixed(1) + ' 50 50" fill="rgba(214,170,96,' + (0.08 + rnd() * 0.06).toFixed(3) +
         ')" stroke="#e6c98a" stroke-width="2.4" opacity="0.85"/>';
     }
     paths += '<circle cx="50" cy="50" r="' + (5 + rnd() * 2).toFixed(1) + '" fill="none" stroke="#e6c98a" stroke-width="2.6" opacity="0.9"/>';
@@ -178,13 +178,13 @@
     const tilt = -25 + rnd() * 50;
     const outerR = 28 + rnd() * 3;
     const inner =
-      '<circle cx="50" cy="50" r="' + outerR.toFixed(1) + '" fill="none" stroke="rgba(243,230,200,0.4)" stroke-width="2.2"/>' +
+      '<circle cx="50" cy="50" r="' + outerR.toFixed(1) + '" fill="none" stroke="rgba(214,170,96,0.4)" stroke-width="2.2"/>' +
       '<g transform="rotate(' + tilt.toFixed(1) + ' 50 50)">' +
         '<path d="M ' + (50 - outerR * 0.15).toFixed(1) + " 50 a " + (outerR * 0.72).toFixed(1) + " " + (outerR * 0.72).toFixed(1) +
         " 0 1 0 0.01 0 a " + (outerR * phase).toFixed(1) + " " + (outerR * 0.72).toFixed(1) +
         ' 0 1 1 -0.01 0" fill="#e6c98a" opacity="0.7"/>' +
       "</g>" +
-      '<circle cx="50" cy="50" r="3.2" fill="#f3e6c8" opacity="0.8"/>';
+      '<circle cx="50" cy="50" r="3.2" fill="#d6aa60" opacity="0.8"/>';
     return svgShell(inner, { aura: aura, size: size });
   }
 
@@ -196,16 +196,16 @@
     const r3 = 34 + rnd() * 2;
     let inner = '<circle cx="50" cy="50" r="' + r3.toFixed(1) + '" fill="none" stroke="#e6c98a" stroke-width="2.4" opacity="0.8"/>' +
       '<circle cx="50" cy="50" r="' + r2.toFixed(1) + '" fill="none" stroke="rgba(230,201,138,0.55)" stroke-width="1.8"/>' +
-      '<circle cx="50" cy="50" r="' + r1.toFixed(1) + '" fill="none" stroke="#f3e6c8" stroke-width="2.2" opacity="0.85"/>';
+      '<circle cx="50" cy="50" r="' + r1.toFixed(1) + '" fill="none" stroke="#d6aa60" stroke-width="2.2" opacity="0.85"/>';
     for (let i = 0; i < 4; i += 1) {
       const ang = ((90 * i + rot) * Math.PI) / 180;
       const x2 = 50 + Math.cos(ang) * r3;
       const y2 = 50 + Math.sin(ang) * r3;
       inner += '<line x1="50" y1="50" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
-        '" stroke="rgba(243,230,200,0.55)" stroke-width="1.6"/>';
+        '" stroke="rgba(214,170,96,0.55)" stroke-width="1.6"/>';
       inner += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="2.4" fill="#e6c98a" opacity="0.85"/>';
     }
-    inner += '<circle cx="50" cy="50" r="3.2" fill="#f3e6c8" opacity="0.9"/>';
+    inner += '<circle cx="50" cy="50" r="3.2" fill="#d6aa60" opacity="0.9"/>';
     return svgShell(inner, { aura: aura, size: size });
   }
 
@@ -222,16 +222,16 @@
       " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 1 1 " + p1[0].toFixed(2) + " " + p1[1].toFixed(2);
     let rings = '<circle cx="50" cy="50" r="' + (r - 8).toFixed(1) + '" fill="none" stroke="rgba(230,201,138,0.45)" stroke-width="1.8"/>';
     rings += '<path d="' + d + '" fill="none" stroke="#e6c98a" stroke-width="5" stroke-linecap="round" opacity="0.95"/>';
-    rings += '<circle cx="50" cy="50" r="' + (3.6 + rnd()).toFixed(1) + '" fill="#f3e6c8" opacity="0.9"/>';
-    rings += '<circle cx="50" cy="50" r="' + (8 + rnd() * 2).toFixed(1) + '" fill="none" stroke="rgba(243,230,200,0.45)" stroke-width="1.6"/>';
+    rings += '<circle cx="50" cy="50" r="' + (3.6 + rnd()).toFixed(1) + '" fill="#d6aa60" opacity="0.9"/>';
+    rings += '<circle cx="50" cy="50" r="' + (8 + rnd() * 2).toFixed(1) + '" fill="none" stroke="rgba(214,170,96,0.45)" stroke-width="1.6"/>';
     return svgShell(rings, { aura: Math.min(0.8, aura * 1.08), size: size });
   }
 
   function formPlain(rnd, aura, size) {
     rnd(); /* spare roll so this account's shape stays put */
     const r = 28 + rnd() * 2;
-    const inner = '<circle cx="50" cy="50" r="' + r.toFixed(1) + '" fill="none" stroke="rgba(243,230,200,0.55)" stroke-width="3.2"/>' +
-      '<circle cx="50" cy="50" r="3" fill="rgba(243,230,200,0.55)"/>';
+    const inner = '<circle cx="50" cy="50" r="' + r.toFixed(1) + '" fill="none" stroke="rgba(214,170,96,0.55)" stroke-width="3.2"/>' +
+      '<circle cx="50" cy="50" r="3" fill="rgba(214,170,96,0.55)"/>';
     return svgShell(inner, { aura: aura * 0.7, size: size });
   }
 

@@ -12,7 +12,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
 <style>
   /* A flex or grid display must not bring back an element the page has hidden. */
   [hidden] { display: none !important; }
-  html, body { margin: 0; height: 100%; background: #05040a; overflow: hidden; color: #f3e6c8; }
+  html, body { margin: 0; height: 100%; background: #05040a; overflow: hidden; color: #d6aa60; }
   canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; }
   /* A sit's element fullscreen uses the same night field. iOS still paints
      its status glyphs above this; the page cannot cover them. */
@@ -44,35 +44,35 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   .menus button {
     background: transparent; border: 0; padding: 0.15rem 0; cursor: pointer; font: inherit;
     letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.72rem;
-    color: rgba(232, 204, 146, 0.45);
+    color: rgba(228, 184, 106, 0.72);
   }
-  .menus button.on { color: #f7edd4; }
+  .menus button.on { color: #e4b86a; }
   .index, .face { min-width: 0; min-height: 0; }
   .kicker, .year {
     letter-spacing: 0.28em; text-transform: uppercase;
-    font-size: 0.72rem; color: rgba(232, 204, 146, 0.86); margin: 0;
+    font-size: 0.72rem; color: rgba(228, 184, 106, 0.86); margin: 0;
   }
   h1 {
     font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
     font-weight: 500; font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 0.95;
-    margin: 0.15rem 0 0.35rem; color: #f7edd4;
+    margin: 0.15rem 0 0.35rem; color: #e4b86a;
   }
-  .line { max-width: 36rem; color: rgba(243, 230, 200, 0.9); line-height: 1.45; margin: 0.4rem 0; }
+  .line { max-width: 36rem; color: rgba(214, 170, 96, 0.9); line-height: 1.45; margin: 0.4rem 0; }
   #circles { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; margin: 0.8rem 0 0.5rem; }
   #circles button, #discs button, #play, #apple, #local, #install, #form-play, #save-form, .mini {
-    background: transparent; color: rgba(232, 204, 146, 0.76);
+    background: transparent; color: rgba(228, 184, 106, 0.76);
     border: 0; padding: 0.18rem 0; text-align: left; cursor: pointer; font: inherit;
   }
   #circles button { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
   #discs button.hearing { color: #e6c98a; }
-  #circles button.on, #discs button.on, #discs button.on.hearing { color: #f7edd4; }
+  #circles button.on, #discs button.on, #discs button.on.hearing { color: #e4b86a; }
   #discs, #saved {
     max-height: 68vh; overflow: auto; display: flex; flex-direction: column;
     scrollbar-width: thin; scrollbar-color: rgba(230, 201, 138, 0.16) transparent;
   }
   #discs button { font-size: 0.95rem; }
   #now { min-height: 1.2rem; color: #e6c98a; margin: 0.35rem 0 0; }
-  #note { min-height: 1.2rem; color: rgba(232, 204, 146, 0.84); font-size: 0.92rem; margin: 0.15rem 0 0.4rem; }
+  #note { min-height: 1.2rem; color: rgba(228, 184, 106, 0.84); font-size: 0.92rem; margin: 0.15rem 0 0.4rem; }
   .actions { display: flex; gap: 0.7rem; align-items: center; }
   ol {
     list-style: none; margin: 0.5rem 0 0.9rem; padding: 0;
@@ -84,22 +84,22 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   ol::-webkit-scrollbar-thumb { background: rgba(230, 201, 138, 0.16); border-radius: 3px; }
   li {
     display: grid; grid-template-columns: 1.6rem 1fr auto auto; gap: 0.55rem 0.7rem;
-    padding: 0.16rem 0; color: rgba(232, 204, 146, 0.45); font-size: 0.92rem;
+    padding: 0.16rem 0; color: rgba(228, 184, 106, 0.72); font-size: 0.92rem;
     align-items: baseline;
   }
   #tracks li { grid-template-columns: 1.6rem minmax(0, 1fr) auto auto auto; }
-  li.on, #tracks li.picked { color: #f7edd4; }
+  li.on, #tracks li.picked { color: #e4b86a; }
   #form-hint { min-height: 1.2rem; }
-  .chakra { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; color: rgba(232, 204, 146, 0.69); }
+  .chakra { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; color: rgba(228, 184, 106, 0.72); }
   #form-tracks { max-height: 52vh; }
   .saved-row { display: flex; gap: 0.9rem; align-items: baseline; }
   .saved-row .name {
     flex: 1; text-align: left; background: transparent; border: 0; cursor: pointer;
-    font: inherit; font-size: 0.95rem; padding: 0.18rem 0; color: rgba(232, 204, 146, 0.76);
+    font: inherit; font-size: 0.95rem; padding: 0.18rem 0; color: rgba(228, 184, 106, 0.76);
   }
-  .saved-row .name:hover, .saved-row .name.on { color: #f7edd4; }
+  .saved-row .name:hover, .saved-row .name.on { color: #e4b86a; }
   #playlist-name {
-    background: transparent; color: #f3e6c8; border: 0;
+    background: transparent; color: #d6aa60; border: 0;
     border-bottom: 1px solid rgba(230, 201, 138, 0.35);
     font: inherit; width: min(16rem, 40vw); padding: 0.35rem 0;
   }
@@ -108,26 +108,26 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #sizes { gap: 0.8rem; margin: 0.7rem 0 0.2rem; }
   #sizes button {
     width: 2.7rem; height: 2.7rem; border-radius: 50%; padding: 0;
-    background: transparent; color: rgba(243, 230, 200, 0.8); font: inherit; font-size: 0.95rem;
+    background: transparent; color: rgba(214, 170, 96, 0.8); font: inherit; font-size: 0.95rem;
     border: 1px solid rgba(230, 201, 138, 0.3); cursor: pointer;
   }
-  #sizes button:hover { border-color: rgba(230, 201, 138, 0.75); color: #f7edd4; background: rgba(230, 201, 138, 0.06); }
+  #sizes button:hover { border-color: rgba(230, 201, 138, 0.75); color: #e4b86a; background: rgba(230, 201, 138, 0.06); }
   /* Calm motion: colors drift rather than snap, and a view settles in when it opens. */
   button { transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease, opacity 0.45s ease; }
-  #circles button:hover, #discs button:hover, .mini:hover, .menus button:hover { color: #f7edd4; }
+  #circles button:hover, #discs button:hover, .mini:hover, .menus button:hover { color: #e4b86a; }
   button:focus { outline: none; }
   button:focus-visible, #playlist-name:focus-visible { outline: 1px solid rgba(230, 201, 138, 0.45); outline-offset: 4px; }
-  #playlist-name::placeholder { color: rgba(232, 204, 146, 0.45); }
+  #playlist-name::placeholder { color: rgba(228, 184, 106, 0.72); }
   @keyframes settle { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   .index:not([hidden]), .face:not([hidden]) { animation: settle 0.7s ease both; }
   #saved { gap: 0.2rem; margin-top: 0.7rem; }
   #begin, #play, #apple, #local, #install, #form-play, #save-form {
-    background: transparent; color: #f3e6c8;
+    background: transparent; color: #d6aa60;
     border: 1px solid rgba(230, 201, 138, 0.7);
     padding: 0.7rem 1.1rem; letter-spacing: 0.14em; text-transform: uppercase;
     cursor: pointer;
   }
-  #play, #apple, #local, #install, #form-play, #save-form { border-color: rgba(230, 201, 138, 0.35); color: rgba(243, 230, 200, 0.8); }
+  #play, #apple, #local, #install, #form-play, #save-form { border-color: rgba(230, 201, 138, 0.35); color: rgba(214, 170, 96, 0.8); }
   #begin:hover, #play:hover, #apple:hover, #local:hover, #install:hover, #form-play:hover, #save-form:hover { background: rgba(230, 201, 138, 0.1); }
   #caption {
     position: fixed; left: 0; right: 0; bottom: 6vh; z-index: 3;
@@ -139,18 +139,18 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   body.sitting.awake #caption.show, body.sitting #caption.show.fresh { opacity: 1; }
   #cap-title {
     font-family: Palatino, "Iowan Old Style", serif;
-    font-size: 1.35rem; margin: 0; color: rgba(247, 237, 212, 0.88);
+    font-size: 1.35rem; margin: 0; color: rgba(228, 184, 106, 0.88);
   }
   #cap-place { margin: 0.25rem 0 0.45rem; letter-spacing: 0.18em; font-size: 0.72rem; text-transform: uppercase; color: rgba(230, 201, 138, 0.7); }
   #cap-bar { width: min(16rem, 40vw); height: 1px; margin: 0 auto; background: rgba(230, 201, 138, 0.18); }
-  #cap-bar span { display: block; height: 1px; background: rgba(243, 230, 200, 0.8); width: 0; }
+  #cap-bar span { display: block; height: 1px; background: rgba(214, 170, 96, 0.8); width: 0; }
   #cap-note {
     margin: 0.7rem auto 0; max-width: 22rem; font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
-    font-size: 0.98rem; line-height: 1.45; letter-spacing: 0; text-transform: none; color: rgba(243, 230, 200, 0.86);
+    font-size: 0.98rem; line-height: 1.45; letter-spacing: 0; text-transform: none; color: rgba(214, 170, 96, 0.86);
   }
   #end {
     position: fixed; top: 1.2rem; right: 1.2rem; z-index: 4;
-    background: transparent; color: rgba(243, 230, 200, 0.8);
+    background: transparent; color: rgba(214, 170, 96, 0.8);
     border: 1px solid rgba(230, 201, 138, 0.35);
     padding: 0.4rem 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
     font-size: 0.72rem; cursor: pointer;
@@ -168,9 +168,9 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #transport button {
     width: 3rem; height: 3rem; border-radius: 50%; padding: 0; cursor: pointer;
     display: grid; place-items: center; background: rgba(5, 4, 10, 0.35);
-    border: 1px solid rgba(230, 201, 138, 0.28); color: rgba(243, 230, 200, 0.9);
+    border: 1px solid rgba(230, 201, 138, 0.28); color: rgba(214, 170, 96, 0.9);
   }
-  #transport button:hover, #transport button:focus-visible { border-color: rgba(230, 201, 138, 0.7); color: #f7edd4; }
+  #transport button:hover, #transport button:focus-visible { border-color: rgba(230, 201, 138, 0.7); color: #e4b86a; }
   /* The yantra is drawn at full brightness. Each device sets its own screen brightness. */
   body { transition: background-color 1.6s linear; }
   @media (prefers-reduced-motion: reduce) { body { transition: none; } }
@@ -217,43 +217,44 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     #talk-bar, #talk-title, #talk-words { transition: none; }
   }
   .room h1 { font-size: clamp(2.2rem, 7vw, 3.1rem); margin: 0 0 0.2rem; }
-  .room h2 { font-family: inherit; font-weight: 500; font-size: 1.55rem; color: #f7edd4; margin: 0 0 1.2rem; }
+  .room h2 { font-family: inherit; font-weight: 500; font-size: 1.55rem; color: #e4b86a; margin: 0 0 1.2rem; }
   .room .kicker { margin-bottom: 1.8rem; }
-  .room p { color: rgba(243, 230, 200, 0.82); line-height: 1.6; margin: 0; text-align: left; font-size: 1.02rem; }
-  .room p b { color: #f3e6c8; font-weight: 600; }
+  .room p { color: rgba(214, 170, 96, 0.82); line-height: 1.6; margin: 0; text-align: left; font-size: 1.02rem; }
+  .room p b { color: #d6aa60; font-weight: 600; }
+  #done-line { color: rgba(214, 170, 96, 0.9); }
   #done-words { margin: 1.6rem auto 0; max-width: 30rem; text-align: center; }
-  #done-words p { text-align: center; font-style: italic; color: #f3e6c8; }
-  #done-words cite { display: block; margin-top: 0.6rem; font-style: normal; font-size: 0.9rem; color: rgba(243, 230, 200, 0.76); }
+  #done-words p { text-align: center; font-style: italic; color: #d6aa60; }
+  #done-words cite { display: block; margin-top: 0.6rem; font-style: normal; font-size: 0.9rem; color: rgba(214, 170, 96, 0.76); }
   #done-words a { color: inherit; }
   #done-from {
     display: block; margin: 0.55rem auto 0; min-height: 2.75rem; padding: 0.45rem 0.6rem;
     background: none; border: 0; font: inherit; font-size: 0.95rem; line-height: 1.4;
-    color: rgba(243, 230, 200, 0.86); cursor: pointer;
+    color: rgba(214, 170, 96, 0.86); cursor: pointer;
     text-decoration: underline; text-underline-offset: 3px;
   }
   #done-from[hidden] { display: none; }
   .room .choice {
     width: 100%; padding: 1.05rem 0; font: inherit; font-size: 1.12rem; letter-spacing: 0.06em; cursor: pointer;
-    background: rgba(5, 4, 10, 0.4); color: #f7edd4; border: 1px solid rgba(230, 201, 138, 0.55);
+    background: rgba(5, 4, 10, 0.4); color: #e4b86a; border: 1px solid rgba(230, 201, 138, 0.55);
   }
   .room .choice:hover { background: rgba(230, 201, 138, 0.1); border-color: rgba(230, 201, 138, 0.9); }
   .room .choice.dawn { border-color: rgba(233, 162, 90, 0.75); }
-  .room .choice.dusk { border-color: rgba(120, 170, 165, 0.7); }
+  .room .choice.dusk { border-color: rgba(176, 98, 62, 0.7); }
   .room .quiet {
     background: transparent; border: 0; font: inherit; cursor: pointer; padding: 0.4rem;
-    color: rgba(232, 204, 146, 0.84); text-decoration: underline; text-underline-offset: 4px; font-size: 0.95rem;
+    color: rgba(228, 184, 106, 0.84); text-decoration: underline; text-underline-offset: 4px; font-size: 0.95rem;
   }
-  .room .quiet:hover { color: #f7edd4; }
+  .room .quiet:hover { color: #e4b86a; }
   .room .links { display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.6rem; }
   .room .back {
     /* Above the room's content: the settled .inner keeps a transform, so without this a tall
        page (the account page, or Your practice with reminders) covered the arrow and swallowed taps. */
     position: fixed; z-index: 6; left: max(1.4rem, env(safe-area-inset-left)); top: max(1.4rem, env(safe-area-inset-top));
-    background: transparent; border: 0; color: rgba(243, 230, 200, 0.8); font-size: 1.5rem; cursor: pointer; padding: 0.3rem 0.5rem;
+    background: transparent; border: 0; color: rgba(214, 170, 96, 0.8); font-size: 1.5rem; cursor: pointer; padding: 0.3rem 0.5rem;
   }
   .room .corner {
     position: fixed; bottom: max(1.6rem, env(safe-area-inset-bottom)); width: 2.3rem; height: 2.3rem; border-radius: 50%;
-    border: 1px solid rgba(230, 201, 138, 0.5); background: transparent; color: rgba(243, 230, 200, 0.85);
+    border: 1px solid rgba(230, 201, 138, 0.5); background: transparent; color: rgba(214, 170, 96, 0.85);
     font: inherit; cursor: pointer;
   }
   .room .corner.left { left: max(1.6rem, env(safe-area-inset-left)); }
@@ -261,7 +262,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   .room .tip {
     position: fixed; left: max(1.6rem, env(safe-area-inset-left)); bottom: calc(max(1.6rem, env(safe-area-inset-bottom)) + 3rem);
     width: min(24rem, calc(100vw - 3.2rem)); padding: 1.1rem 1.3rem; text-align: left;
-    background: rgba(5, 4, 10, 0.92); border: 1px solid rgba(230, 201, 138, 0.35); color: rgba(243, 230, 200, 0.88);
+    background: rgba(5, 4, 10, 0.92); border: 1px solid rgba(230, 201, 138, 0.35); color: rgba(214, 170, 96, 0.88);
     font-size: 0.95rem; line-height: 1.55;
   }
   .room .tip[hidden] { display: none; }
@@ -271,19 +272,19 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #pick-album-row { display: flex; gap: 0.8rem; align-items: center; margin: -0.6rem 0 0.4rem; }
   #pick-album {
     flex: 1; min-width: 0; padding: 0.7rem 0.6rem; font: inherit; font-size: 1rem; cursor: pointer;
-    background: rgba(5, 4, 10, 0.6); color: #f7edd4; border: 1px solid rgba(230, 201, 138, 0.35);
+    background: rgba(5, 4, 10, 0.6); color: #e4b86a; border: 1px solid rgba(230, 201, 138, 0.35);
   }
   #pick-album:disabled { opacity: 0.4; cursor: default; }
-  #pick-album option, #pick-album optgroup { background: #0b0912; color: #f7edd4; }
+  #pick-album option, #pick-album optgroup { background: #0b0912; color: #e4b86a; }
   #pick .choice:disabled { opacity: 0.35; cursor: default; }
-  #home-note { min-height: 1.3rem; color: rgba(232, 204, 146, 0.89); font-size: 0.92rem; text-align: center; }
+  #home-note { min-height: 1.3rem; color: rgba(228, 184, 106, 0.89); font-size: 0.92rem; text-align: center; }
   #home-start {
     margin: 0.35rem 0 0; padding: 0.15rem 0.2rem; background: transparent; border: 0;
     font: inherit; font-size: 0.84rem; letter-spacing: 0.04em; cursor: pointer;
-    color: rgba(232, 204, 146, 0.42);
-    text-decoration: underline; text-decoration-color: rgba(232, 204, 146, 0.22); text-underline-offset: 0.28em;
+    color: rgba(228, 184, 106, 0.72);
+    text-decoration: underline; text-decoration-color: rgba(228, 184, 106, 0.45); text-underline-offset: 0.28em;
   }
-  #home-start:hover, #home-start:focus-visible { color: rgba(243, 230, 200, 0.72); text-decoration-color: rgba(232, 204, 146, 0.45); }
+  #home-start:hover, #home-start:focus-visible { color: rgba(214, 170, 96, 0.72); text-decoration-color: rgba(228, 184, 106, 0.72); }
   #home-start[hidden] { display: none; }
   #guide, #about, #talks, #welcome { justify-content: flex-start; overflow: auto; -webkit-overflow-scrolling: touch; }
   /* Scrolling stays as quiet as the sit: a faint gold thread instead of a bar, no bounce
@@ -296,29 +297,29 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   @media (prefers-reduced-motion: no-preference) { .room, #gate, #discs, #saved, ol { scroll-behavior: smooth; } }
   .room .practice-time {
     font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
-    font-size: clamp(1.8rem, 6vw, 2.5rem); color: #f7edd4; text-align: center; margin: 0.35rem 0 0.1rem;
+    font-size: clamp(1.8rem, 6vw, 2.5rem); color: #e4b86a; text-align: center; margin: 0.35rem 0 0.1rem;
   }
   #guide .inner, #about .inner, #talks .inner, #welcome .inner { margin-top: auto; margin-bottom: auto; }
   .practice-time {
     font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
-    font-size: clamp(1.8rem, 6vw, 2.5rem); color: #f7edd4; text-align: center; margin: 0.35rem 0 0.1rem;
+    font-size: clamp(1.8rem, 6vw, 2.5rem); color: #e4b86a; text-align: center; margin: 0.35rem 0 0.1rem;
   }
   #practice-sits { text-align: center; margin: 0 0 1rem; }
   #practice-rows[hidden], #practice-link-field[hidden] { display: none; }
   .practice-row {
     display: grid; grid-template-columns: 1.3fr 0.9fr 1fr; gap: 0.6rem; align-items: baseline;
     padding: 0.55rem 0 0.55rem 0.75rem; border-top: 1px solid rgba(230, 201, 138, 0.16);
-    text-align: left; color: rgba(243, 230, 200, 0.86);
+    text-align: left; color: rgba(214, 170, 96, 0.86);
   }
-  .practice-row span:nth-child(2) { text-align: right; color: #f7edd4; }
-  .practice-row span:nth-child(3) { text-align: right; color: rgba(232, 204, 146, 0.69); font-size: 0.88rem; }
+  .practice-row span:nth-child(2) { text-align: right; color: #e4b86a; }
+  .practice-row span:nth-child(3) { text-align: right; color: rgba(228, 184, 106, 0.72); font-size: 0.88rem; }
   .practice-row.dawn { box-shadow: inset 2px 0 0 rgba(233, 162, 90, 0.8); }
-  .practice-row.dusk { box-shadow: inset 2px 0 0 rgba(120, 170, 165, 0.8); }
-  .practice-row.perfect { box-shadow: inset 2px 0 0 rgba(233, 162, 90, 0.8), inset 4px 0 0 rgba(120, 170, 165, 0.8); color: #f7edd4; }
-  #practice-note { font-size: 0.92rem; color: rgba(243, 230, 200, 0.76); }
+  .practice-row.dusk { box-shadow: inset 2px 0 0 rgba(176, 98, 62, 0.8); }
+  .practice-row.perfect { box-shadow: inset 2px 0 0 rgba(233, 162, 90, 0.8), inset 4px 0 0 rgba(176, 98, 62, 0.8); color: #e4b86a; }
+  #practice-note { font-size: 0.92rem; color: rgba(214, 170, 96, 0.76); }
   #practice-link { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.35rem; }
   #practice-link[hidden] { display: none; }
-  #practice-link h4 { margin: 0.2rem 0 0; font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; color: rgba(247, 237, 212, 0.92); }
+  #practice-link h4 { margin: 0.2rem 0 0; font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; color: rgba(228, 184, 106, 0.92); }
   #practice-link .links { margin-top: 0.15rem; justify-content: flex-start; }
   #practice-link-qr { display: flex; justify-content: center; background: transparent; padding: 0.45rem 0 0.15rem; }
   #practice-link-qr[hidden], #practice-link-qr:empty { display: none; }
@@ -326,10 +327,10 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   /* The room is inverted for day. Turn the code back so it stays gold on indigo and can still be scanned. */
   #practice-devices { list-style: none; margin: 0.15rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
   #practice-devices[hidden] { display: none; }
-  #practice-devices li { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; color: rgba(247, 237, 212, 0.92); }
+  #practice-devices li { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; color: rgba(228, 184, 106, 0.92); }
   #account #practice-devices .device-name {
     flex: 1 1 auto; min-width: 0; text-align: left; background: transparent; border: 0; padding: 0.4rem 0;
-    color: rgba(247, 237, 212, 0.92); font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none;
+    color: rgba(228, 184, 106, 0.92); font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none;
   }
   #account #practice-devices input[data-rename] {
     flex: 1 1 auto; width: auto; min-width: 0; background: transparent; border: 0; border-radius: 0;
@@ -344,7 +345,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start;
   }
   #practice-devices .device-remove-copy {
-    margin: 0; font-size: 0.92rem; line-height: 1.45; color: rgba(243, 230, 200, 0.82); text-align: left;
+    margin: 0; font-size: 0.92rem; line-height: 1.45; color: rgba(214, 170, 96, 0.82); text-align: left;
   }
   #practice-devices .device-remove.quiet,
   #practice-devices .links { margin-top: 0; }
@@ -360,80 +361,80 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     width: min(22rem, 100%); display: flex; flex-direction: column; gap: 0.85rem;
     padding: 1.35rem 1.2rem 1.15rem; text-align: center;
     background: rgba(5, 4, 10, 0.94); border: 1px solid rgba(230, 201, 138, 0.35);
-    color: rgba(243, 230, 200, 0.86);
+    color: rgba(214, 170, 96, 0.86);
   }
   #safari-link h2 {
-    margin: 0; font-weight: 500; font-size: 1.35rem; letter-spacing: 0.02em; color: #f7edd4;
+    margin: 0; font-weight: 500; font-size: 1.35rem; letter-spacing: 0.02em; color: #e4b86a;
   }
-  #safari-link p { margin: 0; line-height: 1.55; font-size: 1.02rem; color: rgba(243, 230, 200, 0.8); }
+  #safari-link p { margin: 0; line-height: 1.55; font-size: 1.02rem; color: rgba(214, 170, 96, 0.8); }
   #safari-link .choice {
     width: 100%; padding: 0.95rem 0; font: inherit; font-size: 1.05rem; letter-spacing: 0.04em; cursor: pointer;
-    background: rgba(5, 4, 10, 0.4); color: #f7edd4; border: 1px solid rgba(230, 201, 138, 0.55);
+    background: rgba(5, 4, 10, 0.4); color: #e4b86a; border: 1px solid rgba(230, 201, 138, 0.55);
   }
   #safari-link .quiet {
     background: transparent; border: 0; font: inherit; cursor: pointer; padding: 0.35rem;
-    color: rgba(232, 204, 146, 0.72); text-decoration: underline; text-underline-offset: 4px; font-size: 0.92rem;
+    color: rgba(228, 184, 106, 0.72); text-decoration: underline; text-underline-offset: 4px; font-size: 0.92rem;
   }
   #safari-link-open[hidden], #safari-link-field[hidden] { display: none; }
   #safari-link-note:empty { display: none; }
   #safari-link-url {
     width: 100%; box-sizing: border-box; font: inherit; font-size: 0.85rem;
-    color: rgba(247, 237, 212, 0.9); background: transparent;
+    color: rgba(228, 184, 106, 0.9); background: transparent;
     border: 0; border-bottom: 1px solid rgba(230, 201, 138, 0.35); padding: 0.4rem 0;
   }
   #practice-confirm[hidden] { display: none; }
   #talks-list[hidden], #talks-list audio[hidden] { display: none; }
   #talks-list { text-align: left; }
   #talks-list h2 { text-align: center; padding: 0 2.6rem; }
-  #talks-list h4 { margin: 1.1rem 0 0.4rem; font-weight: 500; color: #f7edd4; letter-spacing: 0.04em; }
-  .talk-note, .talk-now { font-size: 0.92rem; color: rgba(243, 230, 200, 0.76); }
+  #talks-list h4 { margin: 1.1rem 0 0.4rem; font-weight: 500; color: #e4b86a; letter-spacing: 0.04em; }
+  .talk-note, .talk-now { font-size: 0.92rem; color: rgba(214, 170, 96, 0.76); }
   .talk { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.55rem 0.2rem;
           font: inherit; text-align: left; color: inherit; background: transparent; border: 0;
           border-bottom: 1px solid rgba(230, 201, 138, 0.18); cursor: pointer; }
-  .talk span:nth-child(2) { color: rgba(232, 204, 146, 0.69); font-size: 0.88rem; white-space: nowrap; }
+  .talk span:nth-child(2) { color: rgba(228, 184, 106, 0.72); font-size: 0.88rem; white-space: nowrap; }
   .talk-row { border-bottom: 1px solid rgba(230, 201, 138, 0.18); }
   .talk-row .talk { border-bottom: 0; }
   .talk-keep {
     display: flex; flex-wrap: wrap; gap: 0.15rem 0.85rem; align-items: baseline;
     margin: 0; padding: 0 0.2rem 0.55rem;
-    color: rgba(232, 204, 146, 0.55); font-size: 0.86rem;
+    color: rgba(228, 184, 106, 0.72); font-size: 0.86rem;
   }
   .talk-keep .quiet {
     background: transparent; border: 0; font: inherit; cursor: pointer; padding: 0;
-    color: rgba(232, 204, 146, 0.62); text-decoration: underline; text-underline-offset: 3px;
+    color: rgba(228, 184, 106, 0.72); text-decoration: underline; text-underline-offset: 3px;
     font-size: inherit;
   }
-  .talk-keep .quiet:hover { color: #f7edd4; }
+  .talk-keep .quiet:hover { color: #e4b86a; }
   .talk-keep-meter { display: block; flex-basis: 100%; height: 2px; margin: 0.15rem 0; background: rgba(230, 201, 138, 0.12); }
   .talk-keep-meter > span { display: block; height: 100%; background: rgba(230, 201, 138, 0.5); }
   #talks-list audio { width: 100%; margin-top: 0.6rem; }
-  .account-field { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.82rem; color: rgba(232, 204, 146, 0.84); text-align: left; }
-  #done-practice { text-align: center; color: rgba(232, 204, 146, 0.8); min-height: 1.3rem; }
-  #home-greeting, #done-greeting { text-align: center; color: rgba(232, 204, 146, 0.88); margin: 0; }
+  .account-field { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.82rem; color: rgba(228, 184, 106, 0.84); text-align: left; }
+  #done-practice { text-align: center; color: rgba(228, 184, 106, 0.8); min-height: 1.3rem; }
+  #home-greeting, #done-greeting { text-align: center; color: rgba(228, 184, 106, 0.88); margin: 0; }
   #home-greeting[hidden], #done-greeting[hidden] { display: none; }
   #account { justify-content: flex-start; overflow: auto; -webkit-overflow-scrolling: touch; }
   #account .inner { margin-top: 1.8rem; margin-bottom: 2.4rem; text-align: left; gap: 0.2rem; }
-  #account h2 { text-align: center; margin-bottom: 0.55rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(247, 237, 212, 0.94); }
-  #account h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(247, 237, 212, 0.9); margin: 0.35rem 0 0.2rem; }
-  #account p { color: rgba(243, 230, 200, 0.78); }
+  #account h2 { text-align: center; margin-bottom: 0.55rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(228, 184, 106, 0.94); }
+  #account h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(228, 184, 106, 0.9); margin: 0.35rem 0 0.2rem; }
+  #account p { color: rgba(214, 170, 96, 0.78); }
   .account-block { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.35rem; padding-top: 1rem; border-top: 1px solid rgba(230, 201, 138, 0.16); }
   #account .account-jump {
     display: flex; align-items: center; width: 100%; margin: 0;
     padding: 0.95rem 0.1rem; background: transparent; border: 0; cursor: pointer;
     font: inherit; font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em;
-    color: rgba(247, 237, 212, 0.9); text-align: left;
+    color: rgba(228, 184, 106, 0.9); text-align: left;
   }
-  #account .account-jump:hover, #account .account-jump:focus-visible { color: #f7edd4; }
+  #account .account-jump:hover, #account .account-jump:focus-visible { color: #e4b86a; }
   #mindful-stats[hidden], #disc-listened[hidden], .talk-heard[hidden] { display: none; }
   #mindful-stats { margin-top: 0.85rem; }
   .mindful-total {
-    text-align: center; color: rgba(243, 230, 200, 0.72); font-size: 0.98rem; margin: 0.2rem 0 0.45rem;
+    text-align: center; color: rgba(214, 170, 96, 0.72); font-size: 0.98rem; margin: 0.2rem 0 0.45rem;
   }
   .mindful-row {
-    margin: 0; padding: 0.28rem 0; color: rgba(232, 204, 146, 0.5); font-size: 0.88rem;
+    margin: 0; padding: 0.28rem 0; color: rgba(228, 184, 106, 0.72); font-size: 0.88rem;
   }
   #disc-listened, .talk-heard {
-    color: rgba(232, 204, 146, 0.45); font-size: 0.82rem;
+    color: rgba(228, 184, 106, 0.72); font-size: 0.82rem;
   }
   .mindful-links { display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem 0.4rem; margin: 0.5rem 0 0.15rem; }
   .mindful-links .quiet {
@@ -445,7 +446,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #account .account-fold:last-of-type { border-bottom: 1px solid rgba(230, 201, 138, 0.16); margin-bottom: 0.4rem; }
   #account .account-fold summary {
     list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 0.95rem 0.1rem; font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(247, 237, 212, 0.9);
+    padding: 0.95rem 0.1rem; font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(228, 184, 106, 0.9);
   }
   #account .account-fold summary::-webkit-details-marker { display: none; }
   #account .account-fold summary::after {
@@ -461,43 +462,43 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     padding: 0.05rem 0 0.15rem;
   }
   #account .setting-line span {
-    color: rgba(247, 237, 212, 0.88); letter-spacing: 0.02em; font-size: 1rem;
+    color: rgba(228, 184, 106, 0.88); letter-spacing: 0.02em; font-size: 1rem;
   }
   #account .setting-line button {
     font: inherit; font-size: 0.82rem; letter-spacing: 0.08em; cursor: pointer;
-    background: transparent; color: rgba(232, 204, 146, 0.62);
+    background: transparent; color: rgba(228, 184, 106, 0.72);
     border: 1px solid rgba(230, 201, 138, 0.22); border-radius: 0.2rem;
     padding: 0.28rem 0.75rem;
   }
   #account .setting-line button[aria-pressed="true"] {
-    color: rgba(247, 237, 212, 0.9); border-color: rgba(230, 201, 138, 0.42);
+    color: rgba(228, 184, 106, 0.9); border-color: rgba(230, 201, 138, 0.42);
   }
   #account .setting-line + h3 { margin-top: 0.15rem; }
   .motion-block { display: flex; flex-direction: column; gap: 0.85rem; }
   .motion-note, .motion-guide {
-    margin: 0; font-size: 0.88rem; line-height: 1.45; color: rgba(243, 230, 200, 0.62);
+    margin: 0; font-size: 0.88rem; line-height: 1.45; color: rgba(214, 170, 96, 0.72);
   }
   .motion-row { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; }
-  .motion-row span { color: rgba(247, 237, 212, 0.88); letter-spacing: 0.02em; font-size: 0.98rem; }
+  .motion-row span { color: rgba(228, 184, 106, 0.88); letter-spacing: 0.02em; font-size: 0.98rem; }
   .segment {
     display: flex; width: 100%; border: 1px solid rgba(230, 201, 138, 0.22); border-radius: 0.2rem; overflow: hidden;
   }
   .segment button {
     flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.72rem; letter-spacing: 0.03em; cursor: pointer;
-    background: transparent; color: rgba(232, 204, 146, 0.5);
+    background: transparent; color: rgba(228, 184, 106, 0.72);
     border: 0; border-right: 1px solid rgba(230, 201, 138, 0.16);
     padding: 0.42rem 0.1rem;
   }
   .segment button:last-child { border-right: 0; }
   .segment button[aria-checked="true"] {
-    color: rgba(247, 237, 212, 0.9); background: rgba(230, 201, 138, 0.08);
+    color: rgba(228, 184, 106, 0.9); background: rgba(230, 201, 138, 0.08);
   }
   .segment button:focus-visible { outline: 1px solid rgba(230, 201, 138, 0.7); outline-offset: -2px; }
   .account-signout {
     display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
     margin: 0.9rem 0 0.3rem; padding-top: 0.15rem;
   }
-  .account-signout > .quiet { letter-spacing: 0.04em; color: rgba(232, 204, 146, 0.62); }
+  .account-signout > .quiet { letter-spacing: 0.04em; color: rgba(228, 184, 106, 0.72); }
   #account-leave-confirm, #account-signout-block { width: 100%; }
   #account .choice {
     background: rgba(12, 10, 22, 0.28); border-color: rgba(230, 201, 138, 0.28);
@@ -510,9 +511,9 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(230, 201, 138, 0.5);
     display: grid; place-items: center; color: #e6c98a; font-size: 0.78rem; flex: none;
   }
-  .account-field { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.82rem; color: rgba(232, 204, 146, 0.84); text-align: left; }
+  .account-field { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.82rem; color: rgba(228, 184, 106, 0.84); text-align: left; }
   #account input, #account select {
-    font: inherit; font-size: 1rem; color: rgba(247, 237, 212, 0.94); background: rgba(12, 10, 22, 0.4);
+    font: inherit; font-size: 1rem; color: rgba(228, 184, 106, 0.94); background: rgba(12, 10, 22, 0.4);
     border: 1px solid rgba(230, 201, 138, 0.22); border-radius: 0.2rem; padding: 0.6rem 0.65rem; width: 100%; box-sizing: border-box;
     color-scheme: dark;
   }
@@ -529,13 +530,13 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     padding: 0; font-size: 1rem; color: inherit;
   }
   #account-resources a { color: #e6c98a; text-underline-offset: 3px; line-height: 1.35; }
-  #account-resources span { display: block; margin: 0; color: rgba(243, 230, 200, 0.76); font-size: 0.92rem; line-height: 1.45; }
+  #account-resources span { display: block; margin: 0; color: rgba(214, 170, 96, 0.76); font-size: 0.92rem; line-height: 1.45; }
   #account-sync { min-height: 7.5rem; }
   #account-sync[hidden] { display: none; }
   #account-talks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
   #account-talks li {
     display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem;
-    padding: 0; color: #f7edd4; font-size: 1rem;
+    padding: 0; color: #e4b86a; font-size: 1rem;
   }
   #account-talks .links { margin-top: 0.15rem; justify-content: flex-start; }
   #account-talks button:disabled { opacity: 0.45; cursor: default; text-decoration: none; }
@@ -556,22 +557,22 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     font-family: Palatino, "Iowan Old Style", "Times New Roman", serif; cursor: default; }
   #talk-watch[hidden] { display: none; }
   #talk-words { max-width: 34rem; min-height: 4.6em; margin: 0 0 1.1rem; text-align: center; font-size: clamp(1.05rem, 3.6vw, 1.3rem); line-height: 1.55;
-    color: rgba(243, 230, 200, 0.3); opacity: 0; transition: opacity 1.2s ease; text-shadow: 0 0 18px rgba(5, 4, 10, 0.9); }
+    color: rgba(214, 170, 96, 0.3); opacity: 0; transition: opacity 1.2s ease; text-shadow: 0 0 18px rgba(5, 4, 10, 0.9); }
   #talk-words.on { opacity: 1; }
   #talk-watch.quiet #talk-words { opacity: 0; }
   #talk-words span { transition: color 0.6s ease; }
-  #talk-words span.said { color: rgba(247, 237, 212, 0.92); }
+  #talk-words span.said { color: rgba(228, 184, 106, 0.92); }
   #talk-words span.said.k-light { color: #ffe3a6; }
-  #talk-words span.said.k-awake { color: #fff6e0; }
+  #talk-words span.said.k-awake { color: #f0d59a; }
   #talk-words span.said.k-heart { color: #cfe6c4; }
   #talk-words span.said.k-naval { color: #f6d98c; }
   #talk-words span.said.k-eye { color: #cdc6f4; }
-  #talk-words span.said.k-still { color: rgba(247, 237, 212, 0.6); }
+  #talk-words span.said.k-still { color: rgba(228, 184, 106, 0.72); }
   #talk-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
   #talk-watch.awake #talk-bar { opacity: 1; pointer-events: auto; }
-  #talk-bar button { background: transparent; border: 0; font: inherit; font-size: 0.95rem; color: rgba(232, 204, 146, 0.88); padding: 0.55rem 0.4rem; cursor: pointer; }
-  #talk-bar button[aria-pressed="false"] { color: rgba(232, 204, 146, 0.55); text-decoration: line-through; }
-  #talk-title { margin: 0.5rem 0 0; font-size: 0.85rem; letter-spacing: 0.08em; color: rgba(232, 204, 146, 0.7); opacity: 0; transition: opacity 0.6s ease; text-align: center; }
+  #talk-bar button { background: transparent; border: 0; font: inherit; font-size: 0.95rem; color: rgba(228, 184, 106, 0.88); padding: 0.55rem 0.4rem; cursor: pointer; }
+  #talk-bar button[aria-pressed="false"] { color: rgba(228, 184, 106, 0.72); text-decoration: line-through; }
+  #talk-title { margin: 0.5rem 0 0; font-size: 0.85rem; letter-spacing: 0.08em; color: rgba(228, 184, 106, 0.72); opacity: 0; transition: opacity 0.6s ease; text-align: center; }
   #talk-watch.awake #talk-title { opacity: 1; }
   #reminders[hidden] { display: none; }
   /* The week: seven days, each a circle whose left half is the sunrise sit and right half the sunset sit. */
@@ -581,8 +582,8 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   .streak-hero { margin-top: 0.85rem; text-align: center; }
   .streak-meta { display: flex; justify-content: center; gap: 1.8rem; margin: 0 0 0.35rem; }
   .room p.streak-stat { margin: 0; text-align: center; }
-  .streak-label { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 230, 200, 0.72); }
-  .streak-value { display: block; margin-top: 0.12rem; font-family: Palatino, "Iowan Old Style", Georgia, serif; font-size: 1.05rem; color: rgba(247, 237, 212, 0.9); }
+  .streak-label { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(214, 170, 96, 0.72); }
+  .streak-value { display: block; margin-top: 0.12rem; font-family: Palatino, "Iowan Old Style", Georgia, serif; font-size: 1.05rem; color: rgba(228, 184, 106, 0.9); }
   #streak-days { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
   #streak-days .day-btn {
     appearance: none; border: 0; background: transparent; padding: 2px; border-radius: 50%;
@@ -594,7 +595,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     display: block; margin: 0.35rem auto 0; width: auto; max-width: 100%;
     padding: 0.72rem 1.25rem; border-radius: 999px;
     border: 1px solid rgba(230, 201, 138, 0.45); background: rgba(230, 201, 138, 0.1);
-    color: #f7edd4; font: inherit; font-size: 1rem; letter-spacing: 0.01em; cursor: pointer;
+    color: #e4b86a; font: inherit; font-size: 1rem; letter-spacing: 0.01em; cursor: pointer;
     box-shadow: 0 0 18px rgba(230, 201, 138, 0.2);
   }
   #done-segue:focus-visible, #practice-cal button:focus-visible { outline: 2px solid #d4b87a; outline-offset: 3px; }
@@ -609,44 +610,44 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     background: #14120f; border: 1px solid rgba(230, 201, 138, 0.22); border-radius: 1.15rem;
     padding: 1.25rem 1.1rem 1rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   }
-  #practice-cal h2 { font-family: Palatino, "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 1.25rem; margin: 0 0 0.2rem; color: #f7edd4; }
-  #practice-cal .cal-note { margin: 0 0 0.8rem; color: rgba(243, 230, 200, 0.62); font-size: 0.82rem; }
+  #practice-cal h2 { font-family: Palatino, "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: 1.25rem; margin: 0 0 0.2rem; color: #e4b86a; }
+  #practice-cal .cal-note { margin: 0 0 0.8rem; color: rgba(214, 170, 96, 0.72); font-size: 0.82rem; }
   #practice-cal .cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.55rem; }
   #practice-cal .cal-nav button {
-    appearance: none; border: 1px solid rgba(230, 201, 138, 0.28); background: transparent; color: #f3e6c8;
+    appearance: none; border: 1px solid rgba(230, 201, 138, 0.28); background: transparent; color: #d6aa60;
     width: 2.5rem; height: 2.5rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 1.2rem;
   }
   #practice-cal .cal-nav button:disabled { opacity: 0.35; cursor: default; }
-  #practice-cal-month { font-family: Palatino, "Iowan Old Style", Georgia, serif; color: #f3e6c8; }
+  #practice-cal-month { font-family: Palatino, "Iowan Old Style", Georgia, serif; color: #d6aa60; }
   #practice-cal .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
-  #practice-cal .dow { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(243, 230, 200, 0.45); padding: 0.2rem 0; }
+  #practice-cal .dow { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(214, 170, 96, 0.72); padding: 0.2rem 0; }
   #practice-cal .cal-cell {
     aspect-ratio: 1; min-height: 2.15rem; border-radius: 0.55rem; border: 1px solid transparent;
-    color: rgba(243, 230, 200, 0.55); font-size: 0.78rem; display: grid; place-items: center; position: relative;
+    color: rgba(214, 170, 96, 0.72); font-size: 0.78rem; display: grid; place-items: center; position: relative;
   }
-  #practice-cal .cal-cell.formal { color: #f7edd4; border-color: rgba(230, 201, 138, 0.22); background: rgba(230, 201, 138, 0.08); }
+  #practice-cal .cal-cell.formal { color: #e4b86a; border-color: rgba(230, 201, 138, 0.22); background: rgba(230, 201, 138, 0.08); }
   #practice-cal .cal-dots { position: absolute; bottom: 0.22rem; display: flex; gap: 0.18rem; }
   #practice-cal .cal-dot { width: 0.28rem; height: 0.28rem; border-radius: 50%; background: rgba(233, 162, 90, 0.9); }
-  #practice-cal .cal-dot.evening { background: rgba(120, 170, 165, 0.95); }
-  #practice-cal .cal-legend { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin: 0.85rem 0 0; font-size: 0.75rem; color: rgba(243, 230, 200, 0.62); }
+  #practice-cal .cal-dot.evening { background: rgba(176, 98, 62, 0.95); }
+  #practice-cal .cal-legend { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin: 0.85rem 0 0; font-size: 0.75rem; color: rgba(214, 170, 96, 0.72); }
   #practice-cal .cal-legend i { display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; }
   #practice-cal .cal-legend .m { background: rgba(233, 162, 90, 0.9); }
-  #practice-cal .cal-legend .e { background: rgba(120, 170, 165, 0.95); }
+  #practice-cal .cal-legend .e { background: rgba(176, 98, 62, 0.95); }
   #practice-cal-close {
     position: absolute; top: 0.65rem; right: 0.65rem; appearance: none; border: 1px solid rgba(230, 201, 138, 0.28);
-    background: transparent; color: rgba(243, 230, 200, 0.8); width: 2.15rem; height: 2.15rem; border-radius: 999px;
+    background: transparent; color: rgba(214, 170, 96, 0.8); width: 2.15rem; height: 2.15rem; border-radius: 999px;
     cursor: pointer; font-size: 1.1rem; line-height: 1;
   }
-  #home-day, #practice-lead { text-align: center; color: rgba(243, 230, 200, 0.9); font-size: 0.98rem; min-height: 1.4rem; }
+  #home-day, #practice-lead { text-align: center; color: rgba(214, 170, 96, 0.9); font-size: 0.98rem; min-height: 1.4rem; }
   #home .choice + .streak-hero, #home-week { margin-top: 1rem; }
   @media (prefers-reduced-motion: reduce) {
     #streak-days svg { filter: none; }
     #done-segue { box-shadow: none; }
   }
   #pick-sheet { display: flex; flex-direction: column; gap: 0.6rem; margin: -0.4rem 0 0.6rem; padding: 0.8rem 0 1rem; border-bottom: 1px solid rgba(230, 201, 138, 0.16); }
-  .sheet-head, .room p.sheet-head { margin: 0; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232, 204, 146, 0.84); text-align: left; }
+  .sheet-head, .room p.sheet-head { margin: 0; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(228, 184, 106, 0.84); text-align: left; }
   #pick-sheet #pick-album-row { margin: 0; }
-  #pick .choice span { color: rgba(243, 230, 200, 0.84); font-size: 0.92em; }
+  #pick .choice span { color: rgba(214, 170, 96, 0.84); font-size: 0.92em; }
   #welcome .step[hidden] { display: none; }
   #welcome .step { display: flex; flex-direction: column; gap: 1.1rem; }
   #welcome h2 { text-align: center; margin-bottom: 0.2rem; }
@@ -685,24 +686,24 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #altar-show[aria-pressed="false"] { text-decoration: line-through; }
   #altar-note:empty { display: none; }
   /* The room is inverted for day; turn the photos back so faces keep their colour. */
-  .talk.heard span:first-child { color: rgba(243, 230, 200, 0.84); }
+  .talk.heard span:first-child { color: rgba(214, 170, 96, 0.84); }
   #reminders { text-align: left; display: flex; flex-direction: column; gap: 0.55rem; }
   #account input[type="radio"] { width: auto; padding: 0; margin: 0 0.15rem 0 0; accent-color: #e6c98a; }
   .remind-modes label { white-space: nowrap; }
-  #reminders h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(247, 237, 212, 0.9); text-align: center; margin: 0.2rem 0 0.2rem; }
+  #reminders h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(228, 184, 106, 0.9); text-align: center; margin: 0.2rem 0 0.2rem; }
   .remind-block { display: flex; flex-direction: column; gap: 0.55rem; margin: 0.3rem 0 0.2rem; }
   .remind-head { display: flex; justify-content: space-between; align-items: center; }
-  .remind-head span { color: #f7edd4; letter-spacing: 0.06em; }
+  .remind-head span { color: #e4b86a; letter-spacing: 0.06em; }
   .remind-head button {
-    font: inherit; cursor: pointer; background: transparent; color: rgba(232, 204, 146, 0.78);
+    font: inherit; cursor: pointer; background: transparent; color: rgba(228, 184, 106, 0.78);
     border: 1px solid rgba(230, 201, 138, 0.28); border-radius: 0.2rem; padding: 0.28rem 0.75rem; letter-spacing: 0.08em;
   }
-  .remind-head button[aria-pressed="true"] { color: rgba(247, 237, 212, 0.94); border-color: rgba(230, 201, 138, 0.55); }
-  .remind-modes { display: flex; gap: 1.1rem; flex-wrap: wrap; color: rgba(243, 230, 200, 0.86); font-size: 0.98rem; }
+  .remind-head button[aria-pressed="true"] { color: rgba(228, 184, 106, 0.94); border-color: rgba(230, 201, 138, 0.55); }
+  .remind-modes { display: flex; gap: 1.1rem; flex-wrap: wrap; color: rgba(214, 170, 96, 0.86); font-size: 0.98rem; }
   .remind-modes label, .remind-field { display: flex; gap: 0.4rem; align-items: center; }
-  .remind-field { flex-direction: column; align-items: stretch; gap: 0.28rem; font-size: 0.82rem; color: rgba(232, 204, 146, 0.84); text-align: left; }
+  .remind-field { flex-direction: column; align-items: stretch; gap: 0.28rem; font-size: 0.82rem; color: rgba(228, 184, 106, 0.84); text-align: left; }
   #reminders select, #reminders input[type="time"], #remind-place {
-    font: inherit; font-size: 1rem; color: rgba(247, 237, 212, 0.94); background: rgba(12, 10, 22, 0.4);
+    font: inherit; font-size: 1rem; color: rgba(228, 184, 106, 0.94); background: rgba(12, 10, 22, 0.4);
     border: 1px solid rgba(230, 201, 138, 0.22); border-radius: 0.2rem; padding: 0.6rem 0.65rem; width: 100%; box-sizing: border-box;
     color-scheme: dark;
   }
@@ -710,12 +711,12 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #remind-places { display: flex; flex-direction: column; gap: 0.2rem; margin-top: -0.2rem; }
   #remind-places[hidden] { display: none; }
   .remind-suggest {
-    font: inherit; font-size: 0.98rem; text-align: left; color: #f7edd4; background: rgba(5, 4, 10, 0.5);
+    font: inherit; font-size: 0.98rem; text-align: left; color: #e4b86a; background: rgba(5, 4, 10, 0.5);
     border: 1px solid rgba(230, 201, 138, 0.22); padding: 0.5rem 0.6rem; cursor: pointer;
   }
   .remind-suggest:hover, .remind-suggest:focus-visible { border-color: rgba(230, 201, 138, 0.7); }
-  .remind-none { font-size: 0.85rem; color: rgba(232, 204, 146, 0.7); }
-  #remind-next, #remind-copy, #remind-ios, #remind-status { font-size: 0.92rem; color: rgba(243, 230, 200, 0.86); }
+  .remind-none { font-size: 0.85rem; color: rgba(228, 184, 106, 0.72); }
+  #remind-next, #remind-copy, #remind-ios, #remind-status { font-size: 0.92rem; color: rgba(214, 170, 96, 0.86); }
   #remind-status:empty { display: none; }
   #remind-save { margin-top: 0.2rem; }
 
@@ -858,7 +859,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     <button class="choice" type="button" data-count="3">3 songs <span>· about 12 min</span></button>
     <button class="choice" type="button" data-count="6">6 songs <span>· about 24 min</span></button>
     <button class="choice" type="button" data-count="12">12 songs <span>· about 48 min</span></button>
-    <p id="pick-note" style="text-align:center;min-height:1.3rem;color:rgba(232,204,146,0.88);font-size:0.92rem"></p>
+    <p id="pick-note" style="text-align:center;min-height:1.3rem;color: rgba(228, 184, 106, 0.88);font-size:0.92rem"></p>
   </div>
   <button class="corner left" type="button" id="pick-help" aria-label="How many songs">?</button>
   <button class="corner right" type="button" data-room="about" aria-label="About the music">&#9835;</button>
@@ -1487,7 +1488,7 @@ const CHAKRA = {
   heart: { id: "heart", petals: 12, figure: "air", tint: [140, 206, 150], glow: [44, 150, 92], ink: [34, 104, 60] },
   eye: { id: "eye", petals: 2, figure: "mind", tint: [200, 172, 244], glow: [140, 92, 224], ink: [94, 56, 156] },
 };
-const GOLD = { tint: [232, 204, 146], glow: [214, 164, 72], ink: [128, 88, 44] };
+const GOLD = { tint: [228, 184, 106], glow: [214, 164, 72], ink: [128, 88, 44] };
 const hue = { tint: GOLD.tint.slice(), glow: GOLD.glow.slice(), ink: GOLD.ink.slice() };
 function leanToward(target, amount) {
   for (const part of ["tint", "glow", "ink"]) {
@@ -1838,7 +1839,7 @@ function talkMotifs(ctx, cx, cy, R, fx) {
   ctx.shadowBlur = 0;
   for (const ripple of fx.ripples) {
     const p = Math.min(1, ripple.age / 5);
-    const tone = ripple.kind === "light" ? [255, 226, 160] : ripple.kind === "awake" ? [247, 237, 212] : (CHAKRA[ripple.kind] || GOLD).glow;
+    const tone = ripple.kind === "light" ? [255, 226, 160] : ripple.kind === "awake" ? [228, 184, 106] : (CHAKRA[ripple.kind] || GOLD).glow;
     ctx.strokeStyle = rgba(inkOf(tone), 0.16 * Math.pow(1 - p, 1.5));
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -1887,7 +1888,7 @@ function talkShine(ctx, w, h, cx, cy, R, fx) {
   const awake = Math.max(0, fx.awake || 0);
   const mix = light + awake > 0 ? light / (light + awake) : 1;
   const sun = [255, 208, 120];
-  const dawn = [255, 246, 226];
+  const dawn = [255, 214, 140];
   const tone = sun.map((channel, i) => Math.round(channel * mix + dawn[i] * (1 - mix)));
   const ink = inkOf(tone);
   const peak = 0.4 * shine;
@@ -2976,13 +2977,13 @@ function paintWeek(node, week) {
       svg.append(path);
     };
     if (day.morning) half(0, "rgba(233, 162, 90, 0.85)");
-    if (day.evening) half(1, "rgba(120, 170, 165, 0.85)");
+    if (day.evening) half(1, "rgba(176, 98, 62, 0.85)");
     const ring = document.createElementNS(ns, "circle");
     ring.setAttribute("cx", cx);
     ring.setAttribute("cy", cy);
     ring.setAttribute("r", r);
     ring.setAttribute("fill", "none");
-    ring.setAttribute("stroke", day.today ? "rgba(247, 237, 212, 0.75)" : "rgba(230, 201, 138, 0.35)");
+    ring.setAttribute("stroke", day.today ? "rgba(228, 184, 106, 0.75)" : "rgba(230, 201, 138, 0.35)");
     ring.setAttribute("stroke-width", day.today ? "1.5" : "0.9");
     svg.append(ring);
   });
