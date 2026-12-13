@@ -1142,6 +1142,28 @@
     if (note && root.document.activeElement !== note) note.textContent = noteText();
     const practiceNote = root.document.getElementById("practice-note");
     if (practiceNote && root.YantraPractice) practiceNote.textContent = ruleLine();
+    refreshPractice();
+  }
+
+  /* The merged days are already a union. The screen was still showing the
+     last local paint, so a sit on the other device never appeared. */
+  function practiceStamp() {
+    try {
+      const days = (currentStore() || {}).days || {};
+      return JSON.stringify(days);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function refreshPractice() {
+    if (!root || typeof root.paintPractice !== "function") return;
+    const stamp = practiceStamp();
+    if (stamp === refreshPractice.stamp) return;
+    const confirm = root.document && root.document.getElementById("practice-confirm");
+    if (confirm && !confirm.hidden) return;
+    refreshPractice.stamp = stamp;
+    try { root.paintPractice(); } catch (e) {}
   }
 
   function deviceTitle(device) {
@@ -1449,6 +1471,12 @@
       });
       root.addEventListener("online", () => sync());
       root.addEventListener("pagehide", () => { if (loadState().pending) sync(); });
+      /* Both apps can stay open. Pull the other device's sits while this one is showing. */
+      root.setInterval(() => {
+        if (!root.document || root.document.visibilityState === "hidden") return;
+        if (!linked()) return;
+        sync();
+      }, 20000);
     }
     paint();
     paintSafari();

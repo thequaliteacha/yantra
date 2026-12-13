@@ -1,7 +1,7 @@
 /* Morning and evening reminders. The sun is calculated here. The server receives
    only a rounded place, or nothing but a clock time. */
 import { findPlaces, parseCoords } from "./places.js";
-import { COPY, fireAt, formatLocal, localDate, sanitizeSchedule } from "./schedule.js";
+import { COPY, formatLocal, sanitizeSchedule, weekLight } from "./schedule.js";
 
 const KEY = "yantra.reminders.v1";
 const OFFSETS = [
@@ -165,24 +165,22 @@ function preview(record) {
     schedule.lat = place.lat;
     schedule.lon = place.lon;
   }
-  const today = localDate(schedule.tz, Date.now());
+  const now = Date.now();
+  const week = weekLight(schedule, now);
   const bits = [];
   for (const theme of ["morning", "evening"]) {
     if (!schedule[theme].on) continue;
-    let when = fireAt(schedule, theme, today);
-    if (when != null && when <= Date.now()) when = fireAt(schedule, theme, nextDate(today));
-    if (when == null) {
+    const coming = week.find((day) => {
+      const when = day[theme];
+      return when != null && when > now;
+    });
+    if (!coming || coming[theme] == null) {
       bits.push(theme === "morning" ? "Morning needs a place, unless you set a time." : "Evening needs a place, unless you set a time.");
       continue;
     }
-    bits.push((theme === "morning" ? "Morning" : "Evening") + " · " + formatLocal(when, schedule.tz));
+    bits.push((theme === "morning" ? "Morning" : "Evening") + " · " + formatLocal(coming[theme], schedule.tz));
   }
   document.getElementById("remind-next").textContent = bits.join("    ");
-}
-
-function nextDate(date) {
-  const [year, month, day] = date.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
 }
 
 function status(text) {

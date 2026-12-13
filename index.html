@@ -294,7 +294,12 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   *::-webkit-scrollbar-track { background: transparent; }
   *::-webkit-scrollbar-thumb { background: rgba(230, 201, 138, 0.16); border-radius: 3px; }
   .room, #gate, #discs, #saved, ol { overscroll-behavior: contain; }
-  @media (prefers-reduced-motion: no-preference) { .room, #gate, #discs, #saved, ol { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .room, #gate, #discs, #saved, ol, #account .inner { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #account .inner { scroll-behavior: auto; }
+  }
   .room .practice-time {
     font-family: Palatino, "Iowan Old Style", "Times New Roman", serif;
     font-size: clamp(1.8rem, 6vw, 2.5rem); color: #e4b86a; text-align: center; margin: 0.35rem 0 0.1rem;
@@ -412,8 +417,33 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #done-practice { text-align: center; color: rgba(228, 184, 106, 0.8); min-height: 1.3rem; }
   #home-greeting, #done-greeting { text-align: center; color: rgba(228, 184, 106, 0.88); margin: 0; }
   #home-greeting[hidden], #done-greeting[hidden] { display: none; }
-  #account { justify-content: flex-start; overflow: auto; -webkit-overflow-scrolling: touch; }
-  #account .inner { margin-top: 1.8rem; margin-bottom: 2.4rem; text-align: left; gap: 0.2rem; }
+  /* The room is position:fixed. On iOS and in the desktop app window that box
+     does not take a trackpad or a finger, even when it is marked overflow:auto.
+     The column inside is the scrollport: a definite height, its own momentum,
+     and the page behind stays put. */
+  #account {
+    justify-content: flex-start;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  #account .inner {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: min(26rem, 100%);
+    margin-top: 1.8rem;
+    margin-bottom: 0;
+    padding-bottom: max(2.4rem, env(safe-area-inset-bottom));
+    text-align: left;
+    gap: 0.2rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(230, 201, 138, 0.16) transparent;
+  }
+  #account .fold-body { overflow: visible; }
   #account h2 { text-align: center; margin-bottom: 0.55rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(247, 237, 212, 0.94); }
   #account h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(247, 237, 212, 0.9); margin: 0.35rem 0 0.2rem; }
   #account p { color: rgba(243, 230, 200, 0.78); }

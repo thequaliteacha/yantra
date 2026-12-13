@@ -133,11 +133,44 @@ export function fireAt(record, theme, date) {
   return base + (Number(pref.offset) || 0) * 60000;
 }
 
+/* Seven local dates from today, each with its own sunrise and sunset.
+   A reminder uses that day's light, not a copy of today's. */
+export function weekLight(record, nowMs) {
+  const book = record && typeof record === "object" ? record : {};
+  const tz = book.tz || "UTC";
+  const today = localDate(tz, Number(nowMs) || 0);
+  const solar = {
+    tz: tz,
+    lat: book.lat,
+    lon: book.lon,
+    morning: { on: true, mode: "sunrise", offset: 0, time: "06:30" },
+    evening: { on: true, mode: "sunset", offset: 0, time: "19:00" },
+  };
+  const days = [];
+  for (let i = 0; i < 7; i += 1) {
+    const date = addDays(today, i);
+    days.push({
+      date: date,
+      sunrise: fireAt(solar, "morning", date),
+      sunset: fireAt(solar, "evening", date),
+      morning: fireAt(book, "morning", date),
+      evening: fireAt(book, "evening", date),
+    });
+  }
+  return days;
+}
+
+function weekDates(tz, nowMs) {
+  const today = localDate(tz, nowMs);
+  const dates = [];
+  for (let i = -1; i <= 6; i += 1) dates.push(addDays(today, i));
+  return dates;
+}
+
 /* Reminders whose moment has just arrived and has not been sent for that local date. */
 export function dueReminders(record, nowMs) {
   if (!record || !record.tz) return [];
-  const today = localDate(record.tz, nowMs);
-  const dates = [addDays(today, -1), today, addDays(today, 1)];
+  const dates = weekDates(record.tz, nowMs);
   const sent = record.sent || {};
   const due = [];
   for (const theme of ["morning", "evening"]) {
@@ -157,11 +190,9 @@ export function dueReminders(record, nowMs) {
 /* The soonest fire still ahead, including one sitting inside the grace window. */
 export function nextFire(record, nowMs) {
   if (!record || !record.tz) return null;
-  const today = localDate(record.tz, nowMs);
   const sent = record.sent || {};
   let best = null;
-  for (let i = -1; i <= 3; i += 1) {
-    const date = addDays(today, i);
+  for (const date of weekDates(record.tz, nowMs)) {
     for (const theme of ["morning", "evening"]) {
       if (sent[theme] === date) continue;
       const at = fireAt(record, theme, date);

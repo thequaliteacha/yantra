@@ -2,7 +2,7 @@
 import assert from "assert";
 import {
   COPY, GRACE_MS, addDays, dueReminders, fireAt, formatLocal, localDate, nextFire,
-  notificationFor, roundCoord, sanitizeSchedule, zonedToUtc,
+  notificationFor, roundCoord, sanitizeSchedule, weekLight, zonedToUtc,
 } from "./schedule.js";
 
 assert.strictEqual(roundCoord(30.26715), 30.3);
@@ -83,6 +83,25 @@ const sunriseOnly = sanitizeSchedule({
   evening: { on: false },
 });
 assert.strictEqual(fireAt(sunriseOnly, "morning", date), null);
+
+const week = weekLight(sanitizeSchedule({
+  tz: "America/Chicago",
+  lat: 30.3,
+  lon: -97.7,
+  morning: { on: true, mode: "sunrise", offset: 0, time: "06:30" },
+  evening: { on: true, mode: "sunset", offset: -15, time: "19:00" },
+}), Date.parse("2026-03-08T18:00:00Z"));
+assert.strictEqual(week.length, 7);
+const seen = new Set();
+week.forEach((day, i) => {
+  assert.strictEqual(day.date, addDays("2026-03-08", i), "each weekday is its own date");
+  assert.strictEqual(localDate("America/Chicago", day.sunrise), day.date, "sunrise stays on " + day.date);
+  assert.strictEqual(localDate("America/Chicago", day.sunset), day.date, "sunset stays on " + day.date);
+  assert.ok(day.sunrise < day.sunset, day.date + " rises before it sets");
+  assert.strictEqual(day.sunset - day.evening, 15 * 60 * 1000, "the evening window is that day's sunset");
+  seen.add(day.sunrise);
+});
+assert.strictEqual(seen.size, 7, "the seven sunrises are not one copied time");
 
 assert.strictEqual(notificationFor("morning").body, COPY.morning);
 assert.strictEqual(notificationFor("evening").url, "/web/?ready=evening");
