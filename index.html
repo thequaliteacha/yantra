@@ -414,9 +414,9 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   #home-greeting[hidden], #done-greeting[hidden] { display: none; }
   #account { justify-content: flex-start; overflow: auto; -webkit-overflow-scrolling: touch; }
   #account .inner { margin-top: 1.8rem; margin-bottom: 2.4rem; text-align: left; gap: 0.2rem; }
-  #account h2 { text-align: center; margin-bottom: 0.55rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(228, 184, 106, 0.94); }
-  #account h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(228, 184, 106, 0.9); margin: 0.35rem 0 0.2rem; }
-  #account p { color: rgba(214, 170, 96, 0.78); }
+  #account h2 { text-align: center; margin-bottom: 0.55rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(247, 237, 212, 0.94); }
+  #account h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.03em; color: rgba(247, 237, 212, 0.9); margin: 0.35rem 0 0.2rem; }
+  #account p { color: rgba(243, 230, 200, 0.78); }
   .account-block { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.35rem; padding-top: 1rem; border-top: 1px solid rgba(230, 201, 138, 0.16); }
   #account .account-jump {
     display: flex; align-items: center; width: 100%; margin: 0;
@@ -795,6 +795,11 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
       overflow: auto;
     }
   }
+  /* The three settings lines above stay as they are on main, so the scrollport
+     change can land beside them. These repeat the same selectors in the night gold. */
+  #account h2 { color: rgba(228, 184, 106, 0.94); }
+  #account h3 { color: rgba(228, 184, 106, 0.9); }
+  #account p { color: rgba(214, 170, 96, 0.78); }
 </style>
 </head>
 <body>

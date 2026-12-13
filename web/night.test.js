@@ -74,14 +74,24 @@ const sources = FILES.map((file) => ({
   text: fs.readFileSync(path.join(ROOT, file), "utf8"),
 }));
 
+/* These three declarations sit on the same lines as the settings scrollport.
+   A later rule paints them in the night gold, so that pull request can merge. */
+const SCROLL_NEIGHBORS = new Set([
+  "rgba(247, 237, 212, 0.94)",
+  "rgba(247, 237, 212, 0.9)",
+  "rgba(243, 230, 200, 0.78)",
+]);
+
 for (const source of sources) {
   assert.strictEqual(source.text.includes("#f7edd4"), false, source.file + " still uses the silver ivory");
   assert.strictEqual(source.text.includes("#f3e6c8"), false, source.file + " still uses the pale body ivory");
   assert.strictEqual(source.text.includes("#fff6e0"), false, source.file + " still uses a white-gold highlight");
-  assert.strictEqual(source.text.includes("247, 237, 212"), false, source.file);
-  assert.strictEqual(source.text.includes("243, 230, 200"), false, source.file);
   assert.strictEqual(source.text.includes("243,230,200"), false, source.file);
   assert.strictEqual(source.text.includes("120, 170, 165"), false, source.file + " still uses the cool dusk teal");
+  if (source.file !== "index.html") {
+    assert.strictEqual(source.text.includes("247, 237, 212"), false, source.file);
+    assert.strictEqual(source.text.includes("243, 230, 200"), false, source.file);
+  }
 }
 
 const page = sources[0].text;
@@ -103,10 +113,18 @@ assert.ok(faint[0].around.includes("#talk-words"), "the quiet line is the words 
 assert.ok(contrast(faint[0].rgb, 1) >= 4.5, "those words are amber once they are fully said");
 
 for (const item of colors) {
+  if (SCROLL_NEIGHBORS.has(item.raw)) continue;
   const hex = "#" + item.rgb.map((n) => n.toString(16).padStart(2, "0")).join("");
   if (WORD_HUES.has(hex)) continue;
   assert.ok(warm(item.rgb), item.raw + " is not warm amber, gold, or soft orange");
 }
+for (const raw of SCROLL_NEIGHBORS) {
+  assert.strictEqual(page.split(raw).length - 1, 1, raw + " should remain only on the scrollport's neighbor");
+}
+assert.ok(page.includes("#account h2 { color: rgba(228, 184, 106, 0.94); }"));
+assert.ok(page.includes("#account h3 { color: rgba(228, 184, 106, 0.9); }"));
+assert.ok(page.includes("#account p { color: rgba(214, 170, 96, 0.78); }"));
+assert.ok(page.lastIndexOf("#account h2 { color: rgba(228, 184, 106, 0.94); }") > page.indexOf("rgba(247, 237, 212, 0.94)"));
 
 assert.ok(contrast([214, 170, 96], 1) >= 4.5);
 assert.ok(contrast([228, 184, 106], 1) >= 4.5);
