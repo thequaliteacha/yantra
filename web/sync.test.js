@@ -273,6 +273,18 @@ function snapshotBlob(deviceId) {
   assert.strictEqual(Practice.load().totals.sits, 4, "this device's own log is unchanged by a pull");
 
   use(phone);
+  Practice.commit({ date: "2026-10-23", theme: "morning", ms: 60000 });
+  await Sync.settled();
+  use(ipad);
+  await Sync.sync();
+  const livedStore = Sync.currentStore();
+  const lived = Practice.summarize(livedStore, new Date("2026-10-23T12:00:00"));
+  assert.strictEqual(livedStore.days["2026-10-23"].morning, 1, "a later sit on the phone reaches the iPad");
+  assert.strictEqual(lived.streaks.daily.current, 7);
+  assert.strictEqual(Practice.load().days["2026-10-23"], undefined, "the iPad log does not absorb the phone's day");
+  assert.strictEqual(Sync.currentStore().days["2026-10-22"].evening, 1, "the earlier union is still there");
+
+  use(phone);
   net.setOffline(true);
   Practice.commit({ date: "2026-10-21", theme: "evening", ms: 60000 });
   await Sync.settled();
@@ -291,9 +303,9 @@ function snapshotBlob(deviceId) {
   await Sync.sync();
   shared = Practice.summarize(Sync.currentStore(), when);
   assert.strictEqual(shared.streaks.perfect.current, 2);
-  assert.strictEqual(shared.totals.sits, 8);
+  assert.strictEqual(shared.totals.sits, 9);
   await Sync.sync();
-  assert.strictEqual(Practice.summarize(Sync.currentStore(), when).totals.sits, 8);
+  assert.strictEqual(Practice.summarize(Sync.currentStore(), when).totals.sits, 9);
 
   const practiceKey = linked.practiceKey;
   net.seen.forEach((entry) => {
