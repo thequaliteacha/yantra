@@ -429,10 +429,12 @@ async function main() {
         continuous: document.getElementById("streak-continuous").textContent,
         weeklyText: document.getElementById("streak-weekly").textContent,
         buttons: buttons.length,
+        marks: document.querySelectorAll("#streak-days .day-mark").length,
         heroHidden: document.getElementById("home-streak").hidden,
-        label: buttons[0] ? buttons[0].getAttribute("aria-label") : "",
-        svg: buttons[buttons.length - 1] ? buttons[buttons.length - 1].innerHTML.slice(0, 80) : "",
-        box: buttons[0] ? Math.round(buttons[0].getBoundingClientRect().height) : 0,
+        label: document.getElementById("home-streak").innerText,
+        svg: document.querySelector("#streak-days .day-mark") ? document.querySelector("#streak-days .day-mark").innerHTML.slice(0, 80) : "",
+        box: document.querySelector("#streak-days .day-mark") ? Math.round(document.querySelector("#streak-days .day-mark").getBoundingClientRect().height) : 0,
+        homeCalendar: !!document.querySelector("#home #streak-cal"),
       };
     })()`);
     assert.strictEqual(seeded.daily, 42);
@@ -440,10 +442,12 @@ async function main() {
     assert.strictEqual(seeded.continuous, "42 days");
     assert.strictEqual(seeded.weeklyText, "7 / 7 days");
     assert.strictEqual(seeded.heroHidden, false);
-    assert.strictEqual(seeded.buttons, 14);
+    assert.strictEqual(seeded.buttons, 0, "the front page streak is not a calendar control");
+    assert.strictEqual(seeded.marks, 14);
     assert.ok(seeded.svg && seeded.svg.includes("<svg"), "each day draws a mark");
     assert.ok(seeded.box >= 24, "the mark is large enough to see, got " + seeded.box);
-    assert.ok(seeded.label.includes("Open the practice calendar"));
+    assert.strictEqual(seeded.homeCalendar, false, "the front page has no streak calendar");
+    assert.ok(!seeded.label.includes("calendar"));
     const homeEarly = await readType(send);
     const homeRunning = await evaluate(send, `document.querySelector("#home .inner").getAnimations().filter((anim) => anim.playState === "running").length`);
     await evaluate(send, `document.querySelector("#home .inner").getAnimations().forEach((anim) => anim.finish())`);
@@ -466,59 +470,39 @@ async function main() {
     await send("Emulation.clearDeviceMetricsOverride");
     await sleep(50);
 
-    await evaluate(send, `document.querySelector("#streak-days button").focus()`);
-    await key(send, "Enter", "Enter", 13);
-    await sleep(50);
-    const opened = await evaluate(send, `(() => {
-      const modal = document.getElementById("practice-cal");
-      const formal = document.querySelectorAll("#practice-cal .cal-cell.formal").length;
-      const morning = document.querySelectorAll("#practice-cal .cal-dot:not(.evening)").length;
-      const evening = document.querySelectorAll("#practice-cal .cal-dot.evening").length;
-      const sample = document.getElementById("practice-cal").innerText;
+    await evaluate(send, `document.getElementById("menu-streaks").click()`);
+    const cal = await evaluate(send, `(() => {
+      const board = document.getElementById("streak-cal");
+      const runs = document.querySelectorAll("#streak-cal .day.run").length;
+      const plain = document.querySelectorAll("#streak-cal .day.sat:not(.run)").length;
+      const today = document.querySelector("#streak-cal .day.today");
       return {
-        open: modal.hidden === false,
-        role: modal.getAttribute("role"),
-        focus: document.activeElement && document.activeElement.id,
-        formal, morning, evening,
-        sample: sample.includes("Sample") || sample.includes("illustrative"),
-        listening: sample.includes("Listening is not shown"),
+        room: document.getElementById("account").hidden === false,
+        words: ["week", "month", "year"].map((name) => {
+          const button = document.querySelector("#streak-span [data-span='" + name + "']");
+          return button ? button.textContent : "";
+        }),
+        monthOn: document.querySelector("#streak-span [data-span='month']").getAttribute("aria-checked"),
+        runs,
+        plain,
+        todayRun: !!(today && today.classList.contains("run")),
+        glow: today ? getComputedStyle(today).animationName : "",
       };
     })()`);
-    assert.strictEqual(opened.open, true, "Enter on a streak day opens the calendar");
-    assert.strictEqual(opened.role, "dialog");
-    assert.strictEqual(opened.focus, "practice-cal-close");
-    assert.ok(opened.formal > 0, "the calendar shows real formal days");
-    assert.ok(opened.morning > 0);
-    assert.ok(opened.evening > 0);
-    assert.strictEqual(opened.sample, false);
-    assert.strictEqual(opened.listening, true);
-    await shot(send, "quiet-calendar.png");
-
-    await click(send, "#practice-cal-prev");
-    const monthMoved = await evaluate(send, `document.getElementById("practice-cal-next").disabled === false`);
-    assert.strictEqual(monthMoved, true, "previous month leaves a way forward");
-    await evaluate(send, `document.getElementById("practice-cal-next").focus()`);
-    await key(send, "Tab", "Tab", 9, 0);
-    const wrapped = await evaluate(send, `document.activeElement && document.activeElement.id`);
-    assert.strictEqual(wrapped, "practice-cal-close", "Tab wraps inside the dialog");
-    const shifted = await evaluate(send, `(() => {
-      document.getElementById("practice-cal-close").focus();
-      const event = new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true });
-      document.dispatchEvent(event);
-      return { id: document.activeElement && document.activeElement.id, defaulted: event.defaultPrevented };
-    })()`);
-    assert.strictEqual(shifted.defaulted, true);
-    assert.strictEqual(shifted.id, "practice-cal-next", "shift-tab wraps inside the dialog");
-    await key(send, "Escape", "Escape", 27);
-    const closed = await evaluate(send, `(() => {
-      const back = document.activeElement;
-      return {
-        hidden: document.getElementById("practice-cal").hidden === true,
-        focus: back && back.classList.contains("day-btn"),
-      };
-    })()`);
-    assert.strictEqual(closed.hidden, true);
-    assert.strictEqual(closed.focus, true, "Escape returns focus to the streak day");
+    assert.strictEqual(cal.room, true, "Streaks in the menu opens settings");
+    assert.deepStrictEqual(cal.words, ["week", "month", "year"]);
+    assert.strictEqual(cal.monthOn, "true");
+    assert.ok(cal.runs > 0, "the current run glows");
+    assert.strictEqual(cal.todayRun, true);
+    await evaluate(send, `document.querySelector("#streak-span [data-span='week']").click()`);
+    const week = await evaluate(send, `document.querySelectorAll("#streak-cal .week-row .day").length`);
+    assert.strictEqual(week, 7, "week shows seven days");
+    await send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    const still = await evaluate(send, `getComputedStyle(document.querySelector("#streak-cal .day.run")).animationName`);
+    assert.strictEqual(still, "none", "reduced motion keeps the streak glow still");
+    await send("Emulation.setEmulatedMedia", { features: [] });
 
     const rollover = await evaluate(send, `(() => {
       const evening = YantraPractice.record(YantraPractice.empty(), {
@@ -588,6 +572,7 @@ async function main() {
     assertReadable(fade.settled, "segue", 7);
     await sleep(80);
     await shot(send, "quiet-done-segue.png");
+    await key(send, "Tab", "Tab", 9);
     await evaluate(send, `document.getElementById("done-segue").focus({ focusVisible: true })`);
     const focus = await readType(send);
     assert.strictEqual(focus.segue.outlineStyle, "solid");
@@ -705,7 +690,7 @@ async function main() {
         paintPractice();
         showRoom("home");
         const summary = YantraPractice.summary();
-        const buttons = Array.from(document.querySelectorAll("#streak-days button"));
+        const buttons = Array.from(document.querySelectorAll("#streak-days .day-mark"));
         const last = buttons[buttons.length - 1];
         return {
           weekly: summary.streaks.weekly.current,

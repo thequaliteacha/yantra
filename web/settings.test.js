@@ -154,6 +154,7 @@ assert.strictEqual(/Zazen|Rama/.test(account.replace(/"zazen"/g, "")), false, "a
 assert.ok(page.includes('id="reminders"'));
 const order = [
   'id="start-here"',
+  'id="streak-cal"',
   'id="account-altar-block"',
   'id="account-altar"',
   'id="account-profile"',

@@ -668,11 +668,56 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     background: transparent; color: rgba(214, 170, 96, 0.8); width: 2.15rem; height: 2.15rem; border-radius: 999px;
     cursor: pointer; font-size: 1.1rem; line-height: 1;
   }
+  #streak-cal { margin: 0.2rem 0 1.1rem; text-align: center; }
+  #streak-cal-count {
+    margin: 0 0 0.55rem; font-family: Palatino, "Iowan Old Style", Georgia, serif;
+    font-size: 1.35rem; color: rgba(214, 170, 96, 0.9);
+  }
+  #streak-span { display: flex; justify-content: center; gap: 0.35rem; margin: 0 0 0.7rem; }
+  #streak-span button {
+    appearance: none; min-width: 4.5rem; min-height: 3rem; padding: 0.4rem 0.8rem;
+    border: 0; background: transparent; cursor: pointer; font: inherit;
+    font-size: 0.98rem; letter-spacing: 0.04em; color: rgba(214, 170, 96, 0.72);
+  }
+  #streak-span button[aria-checked="true"] { color: rgba(228, 184, 106, 0.92); }
+  #streak-span button:focus-visible, #streak-cal-nav button:focus-visible {
+    outline: 1px solid rgba(230, 201, 138, 0.7); outline-offset: 3px;
+  }
+  #streak-cal-nav { display: flex; justify-content: center; gap: 1.2rem; margin: 0 0 0.45rem; }
+  #streak-cal-nav button {
+    appearance: none; width: 3rem; height: 3rem; border: 0; background: transparent;
+    color: rgba(214, 170, 96, 0.72); font: inherit; font-size: 1.3rem; cursor: pointer;
+  }
+  #streak-cal-board { touch-action: pan-y; }
+  #streak-cal .week-row, #streak-cal .month-grid {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.28rem;
+    justify-items: center; margin: 0 auto; width: min(18rem, 100%);
+  }
+  #streak-cal .day, #streak-cal .blank { width: 1.35rem; height: 1.35rem; border-radius: 50%; }
+  #streak-cal .day.sat { background: rgba(214, 164, 72, 0.55); }
+  #streak-cal .day.run {
+    background: rgba(214, 164, 72, 0.72);
+    box-shadow: 0 0 12px rgba(230, 201, 138, 0.28);
+  }
+  #streak-cal .day.run.today { box-shadow: 0 0 18px rgba(230, 201, 138, 0.45); }
+  #streak-cal .day.link { box-shadow: -0.55rem 0 0 rgba(214, 164, 72, 0.28), 0 0 12px rgba(230, 201, 138, 0.28); }
+  #streak-cal .day.run.link { box-shadow: -0.55rem 0 0 rgba(214, 164, 72, 0.35), 0 0 14px rgba(230, 201, 138, 0.32); }
+  #streak-cal .year { display: flex; flex-direction: column; gap: 0.28rem; }
+  #streak-cal .year .month-grid { width: 100%; gap: 0.12rem; }
+  #streak-cal .year .day, #streak-cal .year .blank { width: 0.42rem; height: 0.42rem; }
+  @keyframes streak-glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(230, 201, 138, 0.16); }
+    50% { box-shadow: 0 0 16px rgba(230, 201, 138, 0.34); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #streak-cal .day.run { animation: streak-glow 9s ease-in-out infinite; }
+  }
   #home-day, #practice-lead { text-align: center; color: rgba(214, 170, 96, 0.9); font-size: 0.98rem; min-height: 1.4rem; }
   #home .choice + .streak-hero, #home-week { margin-top: 1rem; }
   @media (prefers-reduced-motion: reduce) {
     #streak-days svg { filter: none; }
     #done-segue { box-shadow: none; }
+    #streak-cal .day.run { animation: none; }
   }
   #pick-sheet { display: flex; flex-direction: column; gap: 0.6rem; margin: -0.4rem 0 0.6rem; padding: 0.8rem 0 1rem; border-bottom: 1px solid rgba(230, 201, 138, 0.16); }
   .sheet-head, .room p.sheet-head { margin: 0; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(228, 184, 106, 0.84); text-align: left; }
@@ -953,6 +998,19 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   <button class="back" type="button" data-room="home" aria-label="Back">&#8592;</button>
   <div class="inner">
     <button class="account-jump" type="button" id="start-here" data-room="guide">Start Here</button>
+    <section id="streak-cal" aria-label="Streaks">
+      <p id="streak-cal-count"></p>
+      <div id="streak-span" role="radiogroup" aria-label="Streaks">
+        <button type="button" role="radio" data-span="week" aria-checked="false">week</button>
+        <button type="button" role="radio" data-span="month" aria-checked="true">month</button>
+        <button type="button" role="radio" data-span="year" aria-checked="false">year</button>
+      </div>
+      <div id="streak-cal-nav">
+        <button type="button" id="streak-cal-prev" aria-label="Previous">&#8249;</button>
+        <button type="button" id="streak-cal-next" aria-label="Next">&#8250;</button>
+      </div>
+      <div id="streak-cal-board"></div>
+    </section>
     <details class="account-fold" id="account-altar-block" data-fold="altar">
       <summary>Altar</summary>
       <div class="fold-body">
@@ -1222,6 +1280,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
       <button id="menu-home" type="button" hidden>&#8592; Home</button>
       <button id="menu-albums" type="button" class="on">Albums</button>
       <button id="menu-forms" type="button">Playlists</button>
+      <button id="menu-streaks" type="button" hidden>Streaks</button>
       <button id="menu-account" type="button" hidden>Settings</button>
     </div>
     <div class="index" id="album-index">
@@ -1304,6 +1363,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   <button type="button" data-move="restart" aria-label="Start this song again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></svg></button>
   <button type="button" data-move="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l9 6-9 6z"/></svg></button>
 </div>
+<script src="/web/streakcal.js"></script>
 <script src="/web/series.js"></script>
 <script src="/web/field.js"></script>
 <script src="/web/awakening.js"></script>
@@ -3146,6 +3206,7 @@ function paintPractice() {
   document.getElementById("practice-actions").hidden = false;
   paintWeek(document.getElementById("home-week"), summary.week);
   paintWeek(document.getElementById("account-week"), summary.week);
+  paintStreakCal();
   if (window.paintStreakHero) window.paintStreakHero(summary);
   paintMindfulness();
   const homeDay = document.getElementById("home-day");
@@ -3397,6 +3458,42 @@ if (window.YANTRA_WEB) {
     roomFocus = "account-settings";
     showRoom("account");
   });
+  const menuStreaks = document.getElementById("menu-streaks");
+  menuStreaks.hidden = false;
+  menuStreaks.addEventListener("click", () => {
+    roomTrail = [];
+    roomFocus = "streak-cal";
+    showRoom("account");
+  });
+  document.getElementById("streak-span").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-span]");
+    if (!button || !window.YantraStreakCal) return;
+    if (window.YantraSettings) window.YantraSettings.set("streak.span", button.dataset.span);
+    streakAnchor = "";
+    paintStreakCal();
+  });
+  document.getElementById("streak-cal-prev").addEventListener("click", () => streakPage(-1));
+  document.getElementById("streak-cal-next").addEventListener("click", () => streakPage(1));
+  (function () {
+    const board = document.getElementById("streak-cal-board");
+    let drag = null;
+    board.addEventListener("pointerdown", (event) => {
+      drag = { x: event.clientX, y: event.clientY };
+    });
+    board.addEventListener("pointerup", (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      drag = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      streakPage(dx < 0 ? 1 : -1);
+    });
+    board.addEventListener("wheel", (event) => {
+      if (Math.abs(event.deltaX) < 24 || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      streakPage(event.deltaX > 0 ? 1 : -1);
+    }, { passive: false });
+  })();
   document.getElementById("practice-export").addEventListener("click", () => {
     if (!window.YantraPractice && !window.yantraExportBundle) return;
     const payload = window.yantraExportBundle ? window.yantraExportBundle() : window.YantraPractice.exportData();
@@ -3548,24 +3645,93 @@ if (window.YANTRA_WEB) {
     const seed = quietSeed();
     const formalMs = summary.totals ? summary.totals.ms : 0;
     window.YantraQuiet.heroDays(current).forEach((day) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "day-btn";
-      btn.setAttribute("aria-label", "Day " + day + " of continuous practice. Open the practice calendar.");
+      const btn = document.createElement("span");
+      btn.className = "day-mark";
+      btn.setAttribute("aria-label", "Day " + day + " of continuous practice.");
       mountSvg(btn, window.YantraQuiet.renderForm(window.YantraQuiet.formForDays(day), day, seed, {
         auraDays: current,
         formalMs: formalMs,
         size: 36,
       }));
-      btn.addEventListener("click", openPracticeCalendar);
-      btn.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter" && event.key !== " ") return;
-        if (event.key === " ") event.preventDefault();
-        if (event.repeat) return;
-        openPracticeCalendar();
-      });
       row.append(btn);
     });
+  }
+  let streakAnchor = "";
+  function streakToday() {
+    return window.YantraPractice && window.YantraPractice.localDate
+      ? window.YantraPractice.localDate(new Date())
+      : "";
+  }
+  function streakSpan() {
+    if (!window.YantraStreakCal) return "month";
+    if (window.YantraSettings) return window.YantraStreakCal.spanOf(window.YantraSettings.get("streak.span"));
+    return "month";
+  }
+  function paintMarks(parent, cells) {
+    cells.forEach((cell) => {
+      const el = document.createElement("span");
+      if (cell.empty) {
+        el.className = "blank";
+        el.setAttribute("aria-hidden", "true");
+      } else {
+        el.className = "day"
+          + (cell.formal ? " sat" : "")
+          + (cell.run ? " run" : "")
+          + (cell.today ? " today" : "")
+          + (cell.link ? " link" : "");
+        el.setAttribute("role", "img");
+        let name = cell.date;
+        if (cell.formal) name += ", formal sit";
+        if (cell.run) name += ", current streak";
+        if (cell.today) name += ", today";
+        el.setAttribute("aria-label", name);
+      }
+      parent.append(el);
+    });
+  }
+  function paintStreakCal() {
+    const board = document.getElementById("streak-cal-board");
+    const Cal = window.YantraStreakCal;
+    if (!board || !Cal) return;
+    const today = streakToday();
+    const span = streakSpan();
+    const built = Cal.view(span, streakAnchor || today, practiceDays(), today);
+    streakAnchor = built.anchor;
+    document.querySelectorAll("#streak-span button").forEach((button) => {
+      button.setAttribute("aria-checked", String(button.dataset.span === span));
+    });
+    const count = document.getElementById("streak-cal-count");
+    if (count && window.YantraPractice) {
+      const summary = window.YantraPractice.summary();
+      const n = summary && summary.streaks && summary.streaks.daily ? summary.streaks.daily.current : 0;
+      count.textContent = n > 0 ? String(n) : "";
+    }
+    const next = document.getElementById("streak-cal-next");
+    if (next) next.disabled = Cal.page(span, streakAnchor, 1, today) === streakAnchor;
+    board.replaceChildren();
+    if (built.span === "year") {
+      const year = document.createElement("div");
+      year.className = "year";
+      built.months.forEach((month) => {
+        const grid = document.createElement("div");
+        grid.className = "month-grid";
+        paintMarks(grid, month.cells);
+        year.append(grid);
+      });
+      board.append(year);
+      return;
+    }
+    const grid = document.createElement("div");
+    grid.className = built.span === "week" ? "week-row" : "month-grid";
+    paintMarks(grid, built.cells);
+    board.append(grid);
+  }
+  function streakPage(by) {
+    const Cal = window.YantraStreakCal;
+    if (!Cal) return;
+    const today = streakToday();
+    streakAnchor = Cal.page(streakSpan(), streakAnchor || today, by, today);
+    paintStreakCal();
   }
   function practiceDays() {
     if (!window.YantraPractice || !window.YantraPractice.loadView) return {};
