@@ -42,6 +42,7 @@
     "glow.levelLight": null,
     "motion.inner": 0,
     "motion.outer": 0,
+    "streak.span": "month",
   };
   const LEGACY = ["yantra.profile.v1", "yantra.reminders.v1", "yantra.glow", "yantra.awakening", "yantra.motion.heart"];
   /* What a linked device shares. Petal levels travel, so each wheel's pace
@@ -133,6 +134,7 @@
       return Math.max(0, Math.min(1, level));
     }
     if (key === "theme.light" || key === "flags.accountSync" || key === "flags.accountSignOut") return !!value;
+    if (key === "streak.span") return value === "week" || value === "year" ? value : "month";
     if (key === "motion.inner" || key === "motion.outer") {
       const level = Number(value);
       return level === 1 || level === 2 || level === 3 ? level : 0;
