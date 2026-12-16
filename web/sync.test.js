@@ -430,6 +430,16 @@ function snapshotBlob(deviceId) {
   const found = jsQR(pixels.data, pixels.width, pixels.height);
   assert.ok(found, "the quiet gold code decodes");
   assert.strictEqual(found.data, Sync.linkFor(named.practiceKey));
+  for (let n = 0; n < 40; n += 1) {
+    use(memory());
+    const fresh = Sync.linkNew({ name: "Scan" });
+    const text = Sync.linkFor(fresh.practiceKey);
+    const again = Sync.qrPixels(text, 8);
+    const decoded = jsQR(again.data, again.width, again.height);
+    assert.ok(decoded, "the quiet gold code decodes a fresh key");
+    assert.strictEqual(decoded.data, text);
+  }
+  use(desk);
 
   const page = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   const loader = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");

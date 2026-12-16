@@ -3715,7 +3715,9 @@ if (window.YANTRA_WEB) {
     roomTrail = [];
     showRoom("done");
     const btn = document.getElementById("done-segue");
-    if (btn && !btn.hidden) btn.focus();
+    // preventScroll: the done room scrolls smoothly. A focus scroll started
+    // from this click never finishes in headless Chromium, so Stop hangs.
+    if (btn && !btn.hidden) btn.focus({ preventScroll: true });
   }
   function showCompletion() {
     document.getElementById("done-line").textContent =
@@ -3834,7 +3836,7 @@ if (window.YANTRA_WEB) {
     if (fromSegue) {
       const btn = document.getElementById("done-segue");
       const done = document.getElementById("done");
-      if (btn && !btn.hidden && done && !done.hidden) btn.focus();
+      if (btn && !btn.hidden && done && !done.hidden) btn.focus({ preventScroll: true });
     }
   }
   window.yantraCloseWatch = closeWatch;
