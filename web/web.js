@@ -850,7 +850,17 @@
         playing: !!data.is_playing,
       };
     },
-    pause() { this.api("PUT", "/me/player/pause" + (this.deviceId ? "?device_id=" + this.deviceId : "")); },
+    pause() {
+      if (this.player && this.deviceId && this.player.pause) {
+        this.player.pause();
+        return;
+      }
+      this.api("PUT", "/me/player/pause" + (this.deviceId ? "?device_id=" + this.deviceId : ""));
+    },
+    resume() {
+      if (this.player && this.deviceId && this.player.resume) return this.player.resume();
+      return this.api("PUT", "/me/player/play" + (this.deviceId ? "?device_id=" + this.deviceId : ""));
+    },
   };
 
   const apple = {
@@ -911,6 +921,7 @@
       };
     },
     pause() { if (this.music) this.music.pause(); },
+    resume() { if (this.music) return this.music.play(); },
   };
 
   /* The sangha recordings: one <audio> element walks the list in order. */
@@ -964,6 +975,11 @@
       };
     },
     pause() { if (this.audio) this.audio.pause(); },
+    resume() {
+      const audio = this.audio;
+      if (!audio || this.index < 0) return Promise.resolve(false);
+      return audio.play().then(() => true, () => false);
+    },
   };
 
   /* Each song's key on each service, read from its direct link. */
@@ -1007,7 +1023,7 @@
 
   const services = { recordings: recorded, spotify, apple };
   const recordedAll = (items) => items.length > 0 && items.every((item) => recordingOf(item.discId, item.n));
-  const live = { service: null, name: "", items: [], keys: [], seen: false, timer: 0, form: false, chakras: null, lastHeard: false, recovering: false };
+  const live = { service: null, name: "", items: [], keys: [], seen: false, timer: 0, form: false, chakras: null, lastHeard: false, recovering: false, userPaused: false, userPausedSeen: false };
   const progressWatch = Playback.createProgressWatch(Playback.STALL_MS);
 
   /* A sit stays inside one album. Each album runs from navel songs through heart
@@ -1050,6 +1066,8 @@
     live.items = [];
     live.keys = [];
     live.seen = false;
+    live.userPaused = false;
+    live.userPausedSeen = false;
   }
 
   function markFailed(item, fromSpotify) {
@@ -1141,14 +1159,56 @@
     }
   }
 
+  /* Spacebar and the media keys share this. It never skips, restarts, or ends the sit. */
+  async function toggleSitPlayback() {
+    if (!document.body.classList.contains("sitting") || document.body.classList.contains("watching")) return false;
+    if (!live.service || !services[live.service]) return false;
+    if (window.YantraSpacebar && !window.YantraSpacebar.claim()) return true;
+    const svc = services[live.service];
+    let state = null;
+    try { state = await svc.state(); } catch (e) { state = null; }
+    const playing = state ? !!state.playing : !live.userPaused;
+    if (playing) {
+      live.userPaused = true;
+      live.userPausedSeen = false;
+      clearTimeout(live.endTimer);
+      live.endTimer = 0;
+      try { svc.pause(); } catch (e) {}
+      NOW.status = "Paused";
+      NOW.moving = false;
+      noteListening(false, { discId: state && state.key, n: "" }, state ? state.position : 0, state && state.key);
+      return true;
+    }
+    live.userPaused = false;
+    live.userPausedSeen = false;
+    if (!svc.resume) return false;
+    try { await svc.resume(); } catch (e) { return false; }
+    return true;
+  }
+  window.yantraSpacebarPress = toggleSitPlayback;
+  if (typeof navigator !== "undefined" && navigator.mediaSession && navigator.mediaSession.setActionHandler) {
+    try {
+      navigator.mediaSession.setActionHandler("play", () => { toggleSitPlayback(); });
+      navigator.mediaSession.setActionHandler("pause", () => { toggleSitPlayback(); });
+    } catch (e) {}
+  }
+
   async function livePoll() {
     if (!live.service) return;
     const state = await services[live.service].state();
     if (!live.service || !state) return;
-    noteListening(!!state.playing, { discId: state.key, n: "" }, state.position, state.key);
+    if (live.userPaused && !state.playing) live.userPausedSeen = true;
+    if (live.userPaused && live.userPausedSeen && state.playing) {
+      live.userPaused = false;
+      live.userPausedSeen = false;
+    }
+    const playingNow = live.userPaused ? false : !!state.playing;
+    noteListening(playingNow, { discId: state.key, n: "" }, state.position, state.key);
     const index = live.keys.indexOf(state.key);
     if (index < 0) {
       // The list has finished and the service went on to something else.
+      // A pause keeps the sit. It is not the song ending.
+      if (live.userPaused) return;
       if (live.seen) {
         services[live.service].pause();
         NOW.status = "Stopped";
@@ -1164,6 +1224,25 @@
     const disc = DISCS[item.discId];
     const track = disc.tracks.find((row) => row.n === item.n);
     const last = index === live.items.length - 1;
+    if (live.userPaused) {
+      clearTimeout(live.endTimer);
+      live.endTimer = 0;
+      progressWatch.sample(state.key, state.position, false, Date.now());
+      const shown = Playback.presentState({ playing: false, position: state.position }, null);
+      Object.assign(NOW, {
+        connected: true,
+        status: shown.status,
+        moving: false,
+        notice: NOW.notice,
+        title: track.title, artist: disc.artist, album: disc.title, track: item.n,
+        length: state.length || track.length || 0, position: state.position,
+        discId: disc.id, allowed: true, source: live.service,
+        form: live.form ? live.name : "", formIndex: live.form ? index : 0,
+        formTotal: live.form ? live.items.length : 0, chakra: live.form ? ((live.chakras && live.chakras[index]) || chakraOf(disc, item.n)) : "",
+        formPlan: live.form ? planOf(live.items) : [],
+      });
+      return;
+    }
     if (last && state.playing) live.lastHeard = true;
     // A hard stop: pause a breath before the last song runs out, so Spotify's autoplay
     // never sounds the first notes of a song from outside the sit.
