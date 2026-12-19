@@ -959,6 +959,33 @@
   const QR_FG = [230, 211, 164, 255];
   const QR_QUIET = 4;
   const QR_RADIUS = 0.3;
+  /* Alignment-pattern centers by version. Finders, timing, and these stay square.
+     Rounding them opens gaps a decoder reads as broken runs, and some keys never scan. */
+  const QR_ALIGN = [
+    [],
+    [6, 18],
+    [6, 22],
+    [6, 26],
+    [6, 30],
+    [6, 34],
+    [6, 22, 38],
+    [6, 24, 42],
+    [6, 26, 46],
+    [6, 28, 50],
+  ];
+
+  function moduleRadius(n, r, c) {
+    if ((r < 8 && c < 8) || (r < 8 && c >= n - 8) || (c < 8 && r >= n - 8)) return 0;
+    if (r === 6 || c === 6) return 0;
+    const version = (n - 17) / 4;
+    const pos = QR_ALIGN[version - 1] || [];
+    for (let i = 0; i < pos.length; i += 1) {
+      for (let j = 0; j < pos.length; j += 1) {
+        if (Math.abs(r - pos[i]) <= 2 && Math.abs(c - pos[j]) <= 2) return 0;
+      }
+    }
+    return QR_RADIUS;
+  }
 
   function qrGeometry(rows) {
     const n = rows.length;
@@ -972,7 +999,7 @@
           y: r + QR_QUIET,
           w: 1,
           h: 1,
-          rx: QR_RADIUS,
+          rx: moduleRadius(n, r, c),
         });
       }
     }

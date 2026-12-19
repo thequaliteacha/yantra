@@ -190,7 +190,15 @@ function connect(wsUrl) {
   function send(method, params) {
     const id = ++seq;
     return new Promise((resolve, reject) => {
-      pending.set(id, { resolve, reject });
+      const timer = setTimeout(() => {
+        if (!pending.has(id)) return;
+        pending.delete(id);
+        reject(new Error("devtools timed out: " + method));
+      }, 25000);
+      pending.set(id, {
+        resolve: (value) => { clearTimeout(timer); resolve(value); },
+        reject: (err) => { clearTimeout(timer); reject(err); },
+      });
       ws.send(JSON.stringify({ id, method, params: params || {} }));
     });
   }
@@ -233,7 +241,7 @@ async function click(send, selector) {
   const rect = await evaluate(send, `(() => {
     const el = document.querySelector(${JSON.stringify(selector)});
     if (!el) return null;
-    el.scrollIntoView({ block: "center", inline: "center" });
+    el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height };
   })()`);
@@ -638,6 +646,18 @@ async function main() {
     console.log("playback contrast", JSON.stringify(playType.play));
     await shot(send, "quiet-segue-playing.png");
 
+    /* The bar fades out after a few seconds and drops its pointer events while
+       the opacity transition runs. A coordinate click during that fade waits
+       on hit-testing that never settles, so headless Chromium stays up.
+       Bring the controls back, finish the fade, then press Stop. */
+    await evaluate(send, `(() => {
+      const watch = document.getElementById("talk-watch");
+      if (watch) watch.classList.add("awake");
+      document.getAnimations().forEach((anim) => {
+        const node = anim.effect && anim.effect.target;
+        if (node && node.closest && node.closest("#talk-watch")) anim.finish();
+      });
+    })()`);
     await click(send, "#talk-stop");
     await sleep(50);
     const stopped = await evaluate(send, `(() => {
