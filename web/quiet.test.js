@@ -211,7 +211,7 @@ assert.ok(!begin.includes("yantraMusicOffer"));
 assert.ok(!begin.includes("spotify"));
 assert.ok(shell.indexOf("talks.js") < shell.indexOf("quiet.js"));
 assert.ok(sw.includes('"/web/quiet.js"'));
-assert.ok(sw.includes("yantra-v10"));
+assert.ok(sw.includes("yantra-v11"));
 const syncText = fs.readFileSync(path.join(__dirname, "sync.js"), "utf8");
 const payload = syncText.slice(syncText.indexOf("function payloadOf"), syncText.indexOf("function labelBook"));
 assert.ok(!payload.includes("markSeed"));

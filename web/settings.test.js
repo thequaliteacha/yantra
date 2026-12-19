@@ -115,8 +115,15 @@ assert.strictEqual(S.set("sit.background", "ocean", store), "silent");
 assert.strictEqual(S.set("sit.bedVolume", 2, store), 1);
 assert.strictEqual(S.set("sit.bedVolume", -1, store), 0);
 
+assert.strictEqual(S.get("sit.fixed", mem()), false);
+assert.strictEqual(S.set("sit.fixed", true, store), true);
+assert.strictEqual(S.get("sit.fixed", store), true);
+assert.strictEqual(S.set("sit.fixed", "yes", store), false);
+assert.strictEqual(S.set("sit.fixed", 1, store), false);
+assert.strictEqual(S.set("sit.fixed", true, store), true);
 assert.ok(S.SHARED.indexOf("motion.inner") >= 0, "inner petal level is shared");
 assert.ok(S.SHARED.indexOf("motion.outer") >= 0, "outer petal level is shared");
+assert.ok(S.SHARED.indexOf("sit.fixed") >= 0, "the fixed yantra choice is shared");
 assert.ok(S.SHARED.indexOf("theme.light") < 0, "the screen look stays on the device");
 assert.ok(S.SHARED.indexOf("access.level") < 0);
 const petalsA = mem();
@@ -124,13 +131,16 @@ const petalsB = mem();
 S.set("motion.inner", 2, petalsA);
 S.set("motion.outer", 3, petalsA);
 S.set("theme.light", true, petalsA);
+S.set("sit.fixed", true, petalsA);
 const petalShare = S.sharedEntries(petalsA);
 assert.strictEqual(petalShare["motion.inner"].value, 2);
 assert.strictEqual(petalShare["motion.outer"].value, 3);
+assert.strictEqual(petalShare["sit.fixed"].value, true);
 assert.strictEqual(petalShare["theme.light"], undefined);
-assert.deepStrictEqual(S.adopt(petalShare, petalsB).sort(), ["motion.inner", "motion.outer"]);
+assert.deepStrictEqual(S.adopt(petalShare, petalsB).sort(), ["motion.inner", "motion.outer", "sit.fixed"]);
 assert.strictEqual(S.get("motion.inner", petalsB), 2);
 assert.strictEqual(S.get("motion.outer", petalsB), 3);
+assert.strictEqual(S.get("sit.fixed", petalsB), true);
 const stalePetal = { "motion.inner": { value: 1, updatedAt: petalShare["motion.inner"].updatedAt - 1000 } };
 assert.deepStrictEqual(S.adopt(stalePetal, petalsB), [], "an older petal level does not replace a newer one");
 assert.strictEqual(S.get("motion.inner", petalsB), 2);
@@ -161,6 +171,7 @@ const order = [
   'id="account-sync"',
   'id="account-practice-block"',
   'id="practice-erase"',
+  'id="sit-fixed-setting"',
   'id="motion-inner"',
   'id="motion-outer"',
   'id="account-devices-block"',
