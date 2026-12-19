@@ -175,6 +175,26 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   body { transition: background-color 1.6s linear; }
   @media (prefers-reduced-motion: reduce) { body { transition: none; } }
   #transport svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  /* A quiet sit switch: large enough to find by touch, still only a faint ring. */
+  #sit-fixed {
+    position: fixed; z-index: 4;
+    left: max(0.7rem, env(safe-area-inset-left));
+    bottom: max(1.1rem, env(safe-area-inset-bottom));
+    width: 4.75rem; height: 4.75rem; padding: 0; border-radius: 50%;
+    display: none; place-items: center; cursor: pointer;
+    background: rgba(5, 4, 10, 0.28);
+    border: 1px solid rgba(230, 201, 138, 0.22);
+    color: rgba(214, 170, 96, 0.9);
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease, border-color 0.45s ease;
+  }
+  body.sitting #sit-fixed { display: grid; }
+  body.sitting.awake #sit-fixed { opacity: 0.78; pointer-events: auto; }
+  body.sitting.awake #sit-fixed[aria-pressed="true"] { opacity: 0.94; border-color: rgba(230, 201, 138, 0.48); }
+  #sit-fixed:hover, #sit-fixed:focus-visible { border-color: rgba(230, 201, 138, 0.7); color: #e4b86a; }
+  #sit-fixed svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  #sit-fixed .fixed-ring { opacity: 0.28; }
+  #sit-fixed[aria-pressed="true"] .fixed-ring { opacity: 0; }
+  #sit-fixed .fixed-core { fill: currentColor; stroke: none; }
 
 
   /* The app's front door on the web: morning and evening sits, as in the Heart School app. */
@@ -1011,6 +1031,10 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
         <button class="quiet" type="button" id="practice-erase-yes">Erase</button>
       </div>
     </div>
+        <div class="setting-line" id="sit-fixed-line">
+          <span id="sit-fixed-label">Keep the yantra a fixed size</span>
+          <button type="button" id="sit-fixed-setting" aria-pressed="false" aria-labelledby="sit-fixed-label">Off</button>
+        </div>
         <div class="motion-block">
           <p class="motion-note">For intermediate and advanced students.</p>
           <div class="motion-row">
@@ -1299,6 +1323,13 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   <p id="cap-note" hidden></p>
 </div>
 <button id="end" type="button">End sitting</button>
+<button id="sit-fixed" type="button" aria-pressed="false" aria-label="Keep the yantra a fixed size">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle class="fixed-ring" cx="12" cy="12" r="9.2"/>
+    <circle cx="12" cy="12" r="5.4"/>
+    <circle class="fixed-core" cx="12" cy="12" r="1.35"/>
+  </svg>
+</button>
 <div id="transport" hidden>
   <button type="button" data-move="back" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-9 6 9 6z"/></svg></button>
   <button type="button" data-move="restart" aria-label="Start this song again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></svg></button>
@@ -1307,6 +1338,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
 <script src="/web/series.js"></script>
 <script src="/web/field.js"></script>
 <script src="/web/awakening.js"></script>
+<script src="/web/figure.js"></script>
 <script>
 const canvas = document.getElementById("c");
 const ctx = canvas.getContext("2d");
@@ -1983,8 +2015,10 @@ function paintScene(name, cx, cy, R, reveal) {
   else drawCircles(ctx, cx, cy, R * 1.15, 2);
 }
 
-/* Each song draws the whole yantra, from first line to full figure, over its own length. */
+/* Each song draws the whole yantra, from first line to full figure, over its own length.
+   Fixed size holds that full figure instead. */
 function revealOf(series) {
+  if (window.YantraFigure) return window.YantraFigure.revealOf(series);
   const lengths = series.lengths || [];
   const index = Math.max(0, Math.min(lengths.length - 1, series.index || 0));
   const length = series.length > 1 ? series.length : (lengths[index] || 0);
@@ -2025,17 +2059,25 @@ function forwardPortion(state, key, portion) {
 }
 
 function stageReveal(portion) {
+  if (window.YantraFigure) return window.YantraFigure.stageReveal(portion);
   const p = Math.max(0, Math.min(1, portion));
   if (p <= 1 / 3) return 0.045 + (p * 3) * 0.555;
   if (p <= 2 / 3) return 0.6 + ((p - 1 / 3) * 3) * 0.18;
   return 0.78 + ((p - 2 / 3) * 3) * 0.22;
+}
+function sitFixedOn() {
+  return window.sitFixed === true;
+}
+function targetSitReveal(portion) {
+  if (window.YantraFigure) return window.YantraFigure.targetReveal(portion, sitFixedOn());
+  return sitFixedOn() ? 1 : stageReveal(portion);
 }
 
 /* On the home page the figure sits in its own band between the title and the choices,
    so nothing overlaps; anywhere else it glides back to the middle of the screen. */
 let spotNow = null;
 function homeSpot(w, h, sitting) {
-  let target = { cx: w / 2, cy: h / 2, R: Math.min(w, h) * 0.155 };
+  let target = { cx: w / 2, cy: h / 2, R: window.YantraFigure ? window.YantraFigure.sitRadius(w, h) : Math.min(w, h) * 0.155 };
   const mark = document.getElementById("home-mark");
   if (!sitting && mark && document.body.classList.contains("at-home")) {
     const box = mark.getBoundingClientRect();
@@ -2114,7 +2156,18 @@ function frame(now) {
       const inkKey = (window.drawEpoch || 0) + ":" + (live.key || "") + ":" + (live.index || 0);
       portion = forwardPortion(window.ink, inkKey, revealOf(paced));
     }
-    reveal = stageReveal(portion);
+    reveal = targetSitReveal(portion);
+    if (!window.figureReveal) window.figureReveal = { shown: reveal };
+    const easeDt = Math.min(0.25, Math.max(0, (now - (window.figureRevealAt || now)) / 1000));
+    window.figureRevealAt = now;
+    if (window.YantraFigure) {
+      reveal = window.YantraFigure.stepReveal(window.figureReveal, reveal, easeDt, !!window.figureEase);
+      if (window.figureEase && window.YantraFigure.settled(window.figureReveal, targetSitReveal(portion))) window.figureEase = false;
+    } else if (!window.figureEase) {
+      window.figureReveal.shown = reveal;
+    }
+    window.yantraSitReveal = reveal;
+    window.yantraSitFixed = sitFixedOn();
     if (window.YantraSeries) {
       if (songChanged) window.seriesEdge = now;
       const age = window.seriesEdge == null ? 1700 : now - window.seriesEdge;
@@ -2136,6 +2189,9 @@ function frame(now) {
     window.pace.pos = 0;
     window.ink.key = "";
     window.ink.portion = 0;
+    window.figureReveal = null;
+    window.figureEase = false;
+    window.figureRevealAt = 0;
     dots(cx, cy, R, now);
     const placed = place(now);
     reveal = placed.reveal;
@@ -2245,6 +2301,48 @@ try {
 } catch (e) {}
 window.motionInner = motionLevel("inner");
 window.motionOuter = motionLevel("outer");
+function sitFixedRead() {
+  try {
+    if (window.YantraSettings) return window.YantraSettings.get("sit.fixed") === true;
+  } catch (e) {}
+  try {
+    return localStorage.getItem("yantra.sit.fixed") === "1";
+  } catch (e) {}
+  return false;
+}
+function sitFixedStore(on) {
+  const clean = on === true;
+  try {
+    if (window.YantraSettings) window.YantraSettings.set("sit.fixed", clean);
+    else localStorage.setItem("yantra.sit.fixed", clean ? "1" : "0");
+  } catch (e) {}
+  return clean;
+}
+function paintSitFixed(on) {
+  const fixed = on === true;
+  const sit = document.getElementById("sit-fixed");
+  const setting = document.getElementById("sit-fixed-setting");
+  if (sit) {
+    sit.setAttribute("aria-pressed", String(fixed));
+    sit.setAttribute("aria-label", fixed ? "Let the yantra grow with the song" : "Keep the yantra a fixed size");
+  }
+  if (setting) {
+    setting.setAttribute("aria-pressed", String(fixed));
+    setting.textContent = fixed ? "On" : "Off";
+  }
+}
+function applySitFixed(on, ease) {
+  const next = on === true;
+  const changed = window.sitFixed !== next;
+  window.sitFixed = next;
+  paintSitFixed(next);
+  if (changed && ease && document.body.classList.contains("sitting") && !document.body.classList.contains("watching")) {
+    window.figureEase = true;
+  }
+  return next;
+}
+window.sitFixed = sitFixedRead();
+paintSitFixed(window.sitFixed);
 (function armPreview() {
   let params;
   try { params = new URLSearchParams(location.search); } catch (e) { return; }
@@ -2694,6 +2792,8 @@ function followHearing() {
 function begin() {
   window.yantraTimedSit = false;
   window.drawEpoch = (window.drawEpoch || 0) + 1;
+  window.figureReveal = null;
+  window.figureEase = false;
   document.body.classList.add("sitting");
   caption.classList.add("show");
   document.body.classList.remove("awake");
@@ -2707,6 +2807,8 @@ function begin() {
 
 function endSitting() {
   const wasSitting = document.body.classList.contains("sitting");
+  window.figureReveal = null;
+  window.figureEase = false;
   document.body.classList.remove("sitting", "awake");
   if (wasSitting) dispatchEvent(new Event("yantra:ended"));
   caption.classList.remove("show");
@@ -4055,11 +4157,36 @@ forgetBrightness();
   }
   if (window.YantraSettings && window.YantraSettings.subscribe) {
     window.YantraSettings.subscribe((key, value, info) => {
+      if (key === "sit.fixed") {
+        applySitFixed(value === true, true);
+        return;
+      }
       if (!info || info.from !== "link") return;
       if (key !== "motion.inner" && key !== "motion.outer") return;
       applyLinkedMotion(key.slice("motion.".length), value);
     });
   }
+})();
+(function bindSitFixed() {
+  function toggle() {
+    applySitFixed(sitFixedStore(!sitFixedOn()), true);
+  }
+  const sit = document.getElementById("sit-fixed");
+  const setting = document.getElementById("sit-fixed-setting");
+  if (sit) {
+    sit.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      rouse();
+      toggle();
+    });
+  }
+  if (setting) {
+    setting.addEventListener("click", () => {
+      toggle();
+    });
+  }
+  paintSitFixed(sitFixedOn());
 })();
 
 // Back, restart, next. The web edition moves its own players; the desktop app asks

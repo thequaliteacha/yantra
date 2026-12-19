@@ -55,7 +55,10 @@ the listener's own Spotify. A hosted recording moves the yantra; a Spotify sit
 uses a slow breath instead. The page never asks for the microphone. The yantra draws
 itself once per song in the song's chakra: the navel's ten petals in sun gold, the
 heart's twelve in green, the third eye's open ring in violet, in the dark and in
-cream alike. Once the petals open, in the song's last third, the outer wheel
+cream alike. A quiet switch during the sit, and the same choice in Practice
+settings, can keep the yantra at that full size instead of growing with the song.
+The two switches stay together, and the choice is kept with the other sit
+settings. Once the petals open, in the song's last third, the outer wheel
 quivers and turns clockwise, an opening wheel that spins up to a turn in about
 half a minute as the song closes. The inner wheel turns counterclockwise at
 half that pace, and breathes by about one or two percent with the music.
@@ -147,7 +150,7 @@ right. *Start Here* sits at the top of that page. Then Altar, Profile, Practice,
 Linked devices, Reminders, and Mindfulness Material (Dharma Talks for the Zazen
 word only, and Albums + Playlists), then Settings. The folds start shut. Log out
 stands alone at the bottom. Practice holds the week, time, sits, perfect days,
-export, and erase. Linked devices holds the practice key, the code, and the
+export, and erase, and whether the yantra stays a fixed size. Linked devices holds the practice key, the code, and the
 device list. Profile holds the name and greeting. Reminders hold the morning
 and evening times. Settings holds awakening motion, Spotify, privacy, and install.
 *Before you
