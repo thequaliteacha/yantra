@@ -83,15 +83,15 @@ assert.ok(storedTalk.detail.startsWith("On this device"));
 assert.strictEqual(O.talkView({}, true).action, "");
 assert.strictEqual(O.talkView({ error: true }, false).action, "Try again");
 
-assert.strictEqual(SW.SHELL, "yantra-v10");
+assert.strictEqual(SW.SHELL, "yantra-v11");
 assert.strictEqual(SW.AUDIO, O.AUDIO);
 assert.notStrictEqual(SW.SHELL, SW.AUDIO);
-assert.strictEqual(SW.retainCache("yantra-v10"), true);
-assert.strictEqual(SW.retainCache("yantra-v9"), false);
+assert.strictEqual(SW.retainCache("yantra-v11"), true);
+assert.strictEqual(SW.retainCache("yantra-v10"), false);
 assert.strictEqual(SW.retainCache("yantra-audio-v1"), true);
+assert.strictEqual(SW.retainCache("yantra-v9"), false);
 assert.strictEqual(SW.retainCache("yantra-v8"), false);
-assert.strictEqual(SW.retainCache("yantra-v7"), false);
-for (const file of ["/web/", "/web/index.html", "/index.html", "/discs.json", "/access", "/web/audio.json", "/web/config.json", "/web/sets.json", "/web/awakening.js", "/web/field.js", "/web/choose.js", "/web/sit.js", "/web/settings.js", "/web/practice.js", "/web/listening.js", "/web/offline.js", "/web/immersive.js", "/web/icons/icon-192.png"]) {
+for (const file of ["/web/", "/web/index.html", "/index.html", "/discs.json", "/access", "/web/audio.json", "/web/config.json", "/web/sets.json", "/web/awakening.js", "/web/field.js", "/web/figure.js", "/web/choose.js", "/web/sit.js", "/web/settings.js", "/web/practice.js", "/web/listening.js", "/web/offline.js", "/web/immersive.js", "/web/icons/icon-192.png"]) {
   assert.ok(SW.SHELL_FILES.includes(file), file);
 }
 assert.ok(!SW.SHELL_FILES.includes("/web/sw.js"));

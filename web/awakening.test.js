@@ -263,6 +263,7 @@ assert.ok(practiceFold.includes("<summary>Practice settings</summary>"));
 assert.ok(practiceFold.includes('id="motion-inner"'), "inner petals live in Practice settings");
 assert.ok(practiceFold.includes('id="motion-outer"'), "outer petals live in Practice settings");
 assert.ok(practiceFold.indexOf('id="practice-erase"') < practiceFold.indexOf('id="motion-inner"'), "petal controls sit at the bottom");
+assert.ok(practiceFold.includes('id="sit-fixed-setting"'), "the fixed yantra switch lives in Practice settings");
 assert.ok(practiceFold.includes("Level 1") && practiceFold.includes("Level 2") && practiceFold.includes("Level 3"));
 const settingsFold = page.slice(page.indexOf('id="account-settings"'), page.indexOf('id="account-logout"'));
 assert.strictEqual(settingsFold.includes('id="motion-inner"'), false, "petal motion left Settings");
