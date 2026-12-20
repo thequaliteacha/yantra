@@ -29,6 +29,13 @@ for (const portion of [0, 0.05, 0.2, 0.33, 0.5, 0.66, 0.8, 1]) {
 }
 
 assert.strictEqual(F.sitRadius(390, 844), 390 * F.SIT_RADIUS);
+const wide = F.sitFrame(1920, 1080, 860);
+assert.ok(wide.cy + wide.R * F.GATE_REACH <= 860, "a full yantra stays above the song title");
+assert.ok(wide.cy - wide.R * F.GATE_REACH >= 28, "a full yantra stays on the screen");
+assert.ok(wide.R > 40 && wide.R <= 1920 * F.SIT_RADIUS);
+const phone = F.sitFrame(390, 844, 640);
+assert.ok(phone.cy + phone.R * F.GATE_REACH <= 640);
+assert.ok(phone.R <= 390 * F.SIT_RADIUS);
 assert.strictEqual(F.sitRadius(1280, 800), 800 * F.SIT_RADIUS);
 assert.strictEqual(F.sitRadius(390, 844), F.sitRadius(390, 844), "the sit radius does not follow the song");
 assert.ok(F.SIT_RADIUS > 0.12 && F.SIT_RADIUS < 0.2, "the sit figure stays well-proportioned");
@@ -82,6 +89,14 @@ const page = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 const practice = page.slice(page.indexOf('id="account-practice-block"'), page.indexOf('id="account-devices-block"'));
 assert.ok(page.includes('src="/web/figure.js"'));
 assert.ok(page.includes('id="sit-fixed"'), "the sit carries a fixed-size switch");
+assert.ok(page.includes('data-move="pause"'), "every sit has play and pause beside restart");
+const transport = page.slice(page.indexOf('id="transport"'), page.indexOf('id="transport"') + 1400);
+assert.ok(transport.indexOf('data-move="restart"') < transport.indexOf('data-move="pause"'));
+assert.ok(transport.indexOf('data-move="pause"') < transport.indexOf('data-move="next"'));
+assert.ok(page.includes("fixedSit ? 1"), "a fixed yantra does not pulse");
+assert.ok(page.includes("lotus && !still"), "a fixed yantra does not swell");
+assert.ok(page.includes("fixedSit ? 0"), "a fixed yantra does not ripple");
+assert.ok(page.includes("YantraFigure.sitFrame"));
 assert.ok(page.includes('id="sit-fixed-setting"'), "Practice settings carries the same switch");
 assert.ok(practice.includes('id="sit-fixed-setting"'));
 assert.ok(practice.includes("Keep the yantra a fixed size"));
@@ -103,5 +118,14 @@ assert.strictEqual(bind.includes("pause"), false, "the sit switch does not pause
 assert.strictEqual(bind.includes("endSitting"), false);
 assert.ok(fs.readFileSync(path.join(__dirname, "../yantra.py"), "utf8").includes('"/web/figure.js"'));
 assert.ok(fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes('"/web/figure.js"'));
+const parked = page.slice(page.indexOf("function parkSitting"), page.indexOf("function resumePicture"));
+assert.ok(parked.includes("yantraPark"));
+assert.strictEqual(parked.includes("/sit"), false, "leaving the picture keeps the album playing");
+assert.ok(page.includes('id="sit-leave"'));
+assert.ok(page.includes('event.code === "Space"'), "space is play and pause on a keyboard");
+const webJs = fs.readFileSync(path.join(__dirname, "web.js"), "utf8");
+assert.ok(webJs.includes("window.yantraPark"));
+const sitOff = webJs.slice(webJs.indexOf("function sit(on)"), webJs.indexOf("function route("));
+assert.ok(sitOff.includes("liveStop(true)"), "ending a sit still stops the music");
 
 console.log("figure.test.js ok");

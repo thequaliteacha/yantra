@@ -10,6 +10,9 @@ assert.strictEqual(/YantraBell|beginSit|pick-bell/.test(page), false, "nothing o
 fs.readdirSync(__dirname).filter((f) => f.endsWith(".js") && !f.endsWith(".test.js")).forEach((f) => {
   assert.strictEqual(fs.readFileSync(path.join(__dirname, f), "utf8").includes("YantraBell"), false, f + " calls no bell");
 });
-// Leaving a talk pauses it, as ending a sit stops the music.
-assert.ok(page.includes("if (view && !view.audio.paused) view.audio.pause();"));
+// Leaving a talk keeps it playing. Stop is what pauses it.
+const closeWatch = page.slice(page.indexOf("function closeWatch()"), page.indexOf("window.yantraCloseWatch"));
+assert.strictEqual(closeWatch.includes(".pause("), false, "leaving a talk keeps it playing");
+const stopTalk = page.slice(page.indexOf("function returnToStillness"), page.indexOf("function showCompletion"));
+assert.ok(stopTalk.includes(".pause("), "Stop still pauses a talk");
 console.log("nobells.test.js ok");

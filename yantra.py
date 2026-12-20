@@ -576,7 +576,7 @@ def bus_get(bus, prop):
     return json.loads(raw).get("data")
 
 
-def bus_call(bus, method, signature=None, argument=None):
+def bus_call(bus, method, signature=None, *arguments):
     command = [
         "busctl",
         "--user",
@@ -587,7 +587,8 @@ def bus_call(bus, method, signature=None, argument=None):
         method,
     ]
     if signature is not None:
-        command.extend([signature, "" if argument is None else str(argument)])
+        command.append(signature)
+        command.extend(str(item) for item in arguments)
     try:
         return subprocess.run(
             command,
@@ -1297,21 +1298,52 @@ def run_form(name, tracks):
         refresh_seat()
 
 
+def player_to_start(bus):
+    """Start the current song again.
+
+    A backward Seek of a million seconds overflows Spotify's position and
+    the player opens the next song. SetPosition stays on this track.
+    """
+    trackid = ""
+    try:
+        snap = player_snapshot(bus)
+        trackid = (snap or {}).get("trackid") or ""
+    except (subprocess.SubprocessError, json.JSONDecodeError, OSError, TypeError, ValueError):
+        trackid = ""
+    if isinstance(trackid, str) and trackid.startswith("/"):
+        placed = bus_call(bus, "SetPosition", "ox", trackid, 0)
+        if placed.returncode == 0:
+            return True
+    return bus_call(bus, "Seek", "x", -(10**9)).returncode == 0
+
+
+def player_pause_toggle(bus):
+    try:
+        status = bus_get(bus, "PlaybackStatus")
+    except (subprocess.SubprocessError, json.JSONDecodeError, OSError, TypeError):
+        status = ""
+    return bus_call(bus, "Pause" if status == "Playing" else "Play").returncode == 0
+
+
 def move_within(kind):
-    """Back, restart or next, from the sitting controls."""
-    if kind not in ("back", "restart", "next"):
+    """Back, restart, play/pause, or next, from the sitting controls."""
+    if kind not in ("back", "restart", "next", "pause"):
         return False
     source = ACTIVE.get("source") or ""
     if MODE["value"] == "local":
+        if kind == "pause":
+            return mpv_command(["cycle", "pause"])
         if kind == "restart":
             return mpv_command(["seek", 0, "absolute"])
         return mpv_command(["playlist-next" if kind == "next" else "playlist-prev"])
     proc = LOCAL.get("proc")
+    if kind == "pause" and proc is not None and proc.poll() is None:
+        return mpv_command(["cycle", "pause"])
     if kind == "restart" and proc is not None and proc.poll() is None:
         # A form song playing from your own copy.
         return mpv_command(["seek", 0, "absolute"])
     bus = SPOTIFY_BUS if source == "spotify" else next(iter(apple_buses()), "")
-    if MODE["value"] == "playlist" and kind != "restart":
+    if MODE["value"] == "playlist" and kind not in ("restart", "pause"):
         target = FORM_POS["index"] + (1 if kind == "next" else -1)
         if target >= FORM_POS["total"]:
             return False
@@ -1319,13 +1351,14 @@ def move_within(kind):
         return True
     if not bus:
         return False
+    if kind == "pause":
+        return player_pause_toggle(bus)
     if kind == "restart":
-        # Seeking far back lands at the start of the song.
-        return bus_call(bus, "Seek", "x", -10**12).returncode == 0
+        return player_to_start(bus)
     if kind == "back":
         # Previous only restarts a song that is a few seconds in; go back to its start
         # first so Previous then reaches the song before.
-        bus_call(bus, "Seek", "x", -10**12)
+        player_to_start(bus)
         time.sleep(0.15)
     return bus_call(bus, "Next" if kind == "next" else "Previous").returncode == 0
 

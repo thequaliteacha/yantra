@@ -928,6 +928,7 @@
         this.audio = new Audio();
         this.audio.preload = "auto";
         this.audio.addEventListener("ended", () => {
+          if (this.restarting) return;
           const next = this.index + 1;
           if (next >= this.keys.length) return;
           this.start(next).then((ok) => {
@@ -935,6 +936,7 @@
           });
         });
         this.audio.addEventListener("error", () => {
+          if (this.restarting) return;
           if (this.onfail && this.index >= 0) this.onfail(this.index, "error");
         });
         this.audio.addEventListener("timeupdate", () => { this.heardAt = Date.now(); });
@@ -1042,7 +1044,10 @@
   }
 
   function liveStop(pause) {
-    if (live.service && pause) services[live.service].pause();
+    if (live.service && pause) {
+      services[live.service].pause();
+      NOW.status = "Stopped";
+    }
     clearInterval(live.timer);
     clearTimeout(live.endTimer);
     live.endTimer = 0;
@@ -1295,18 +1300,54 @@
     },
     next() { return this.step(1); },
     back() { return this.step(-1); },
-    async restart() {
+    async pause() {
       if (live.service === "recordings" && recorded.audio) {
-        recorded.audio.currentTime = 0;
-        if (recorded.audio.paused) recorded.audio.play().catch(() => {});
+        if (recorded.audio.paused) {
+          recorded.audio.play().catch(() => {});
+          NOW.status = "Playing";
+        } else {
+          recorded.audio.pause();
+          NOW.status = "Paused";
+        }
         return true;
       }
       if (live.service === "spotify") {
-        const device = spotify.deviceId ? "&device_id=" + spotify.deviceId : "";
-        return !!(await spotify.api("PUT", "/me/player/seek?position_ms=0" + device));
+        const device = spotify.deviceId ? "?device_id=" + spotify.deviceId : "";
+        const playing = NOW.status === "Playing" || NOW.status === "Starting";
+        NOW.status = playing ? "Paused" : "Playing";
+        return !!(await spotify.api("PUT", "/me/player/" + (playing ? "pause" : "play") + device));
       }
       if (live.service === "apple" && apple.music) {
-        try { await apple.music.seekToTime(0); return true; } catch (e) { return false; }
+        try {
+          if (apple.music.isPlaying) apple.music.pause();
+          else await apple.music.play();
+          return true;
+        } catch (e) { return false; }
+      }
+      return false;
+    },
+    async restart() {
+      if (live.service === "recordings" && recorded.audio) {
+        // Seeking to the start can emit ended. Hold that so the sit stays on this song.
+        recorded.restarting = true;
+        clearTimeout(recorded.restartTimer);
+        recorded.restartTimer = setTimeout(() => { recorded.restarting = false; }, 700);
+        try {
+          recorded.audio.currentTime = 0;
+          if (recorded.audio.paused) await recorded.audio.play().catch(() => {});
+          return true;
+        } catch (e) {
+          recorded.restarting = false;
+          return false;
+        }
+      }
+      if (live.service === "spotify") {
+        // position_ms=0 is read as "no position" and Spotify opens the next song.
+        const device = spotify.deviceId ? "&device_id=" + spotify.deviceId : "";
+        return !!(await spotify.api("PUT", "/me/player/seek?position_ms=1" + device));
+      }
+      if (live.service === "apple" && apple.music) {
+        try { await apple.music.seekToTime(0.05); return true; } catch (e) { return false; }
       }
       if (queue.index >= 0) return playSong(queue.index);
       return false;
@@ -2002,6 +2043,11 @@
     holdScreen(true);
   };
   window.yantraRelease = function () {
+    leaveFullscreen();
+  };
+  /* The picture can fold while a sit keeps playing. Wake and fullscreen let go. */
+  window.yantraPark = function () {
+    holdScreen(false);
     leaveFullscreen();
   };
   document.addEventListener("visibilitychange", () => {

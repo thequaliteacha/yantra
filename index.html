@@ -157,7 +157,26 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
   }
   body.sitting.awake #end { opacity: 1; pointer-events: auto; }
-  /* Back, restart, next: thin gold strokes that rise only when the sitter stirs. */
+  /* Back leaves the picture for the rest of the app. The album keeps playing. */
+  #sit-leave {
+    position: fixed; top: 1.2rem; left: 1.2rem; z-index: 4;
+    background: transparent; color: rgba(214, 170, 96, 0.8);
+    border: 1px solid rgba(230, 201, 138, 0.35);
+    padding: 0.4rem 0.7rem; font-size: 0.95rem; line-height: 1; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+  }
+  body.sitting.awake #sit-leave,
+  body.audio-live:not(.sitting) #sit-leave { opacity: 1; pointer-events: auto; }
+  /* After the picture folds, play and pause stay within reach. */
+  body.audio-live:not(.sitting) #transport,
+  body.talk-live:not(.sitting) #transport { opacity: 1; pointer-events: auto; }
+  body.audio-live:not(.sitting) #transport [data-move="back"],
+  body.audio-live:not(.sitting) #transport [data-move="restart"],
+  body.audio-live:not(.sitting) #transport [data-move="next"],
+  body.talk-live:not(.sitting) #transport [data-move="back"],
+  body.talk-live:not(.sitting) #transport [data-move="restart"],
+  body.talk-live:not(.sitting) #transport [data-move="next"] { display: none; }
+  /* Back, restart, play/pause, next: thin gold strokes that rise only when the sitter stirs. */
   #transport {
     position: fixed; left: 50%; transform: translateX(-50%); z-index: 4;
     bottom: calc(max(6vh, env(safe-area-inset-bottom) + 2rem) + 4.8rem);
@@ -175,6 +194,8 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   body { transition: background-color 1.6s linear; }
   @media (prefers-reduced-motion: reduce) { body { transition: none; } }
   #transport svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  #transport button.is-paused .icon-pause,
+  #transport button:not(.is-paused) .icon-play { display: none; }
   /* A quiet sit switch: large enough to find by touch, still only a faint ring. */
   #sit-fixed {
     position: fixed; z-index: 4;
@@ -827,6 +848,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
     }
     #playlist-name { width: 100%; }
     #end { top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); padding: 0.6rem 0.9rem; }
+    #sit-leave { top: max(1rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); padding: 0.6rem 0.9rem; }
     #caption { bottom: max(6vh, calc(env(safe-area-inset-bottom) + 2rem)); padding: 0 1.2rem; }
   }
 
@@ -1322,6 +1344,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
   <div id="cap-bar"><span id="cap-fill"></span></div>
   <p id="cap-note" hidden></p>
 </div>
+<button id="sit-leave" type="button" aria-label="Back">&#8592;</button>
 <button id="end" type="button">End sitting</button>
 <button id="sit-fixed" type="button" aria-pressed="false" aria-label="Keep the yantra a fixed size">
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1333,6 +1356,7 @@ if (location.hostname.endsWith("github.io")) location.replace("https://yantramed
 <div id="transport" hidden>
   <button type="button" data-move="back" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-9 6 9 6z"/></svg></button>
   <button type="button" data-move="restart" aria-label="Start this song again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></svg></button>
+  <button type="button" data-move="pause" aria-label="Pause"><svg class="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14"/><path d="M16 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5l10 7-10 7z"/></svg></button>
   <button type="button" data-move="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l9 6-9 6z"/></svg></button>
 </div>
 <script src="/web/series.js"></script>
@@ -1643,7 +1667,7 @@ function chakraFigure(ctx, cx, cy, r, figure) {
   if (figure === "mind") circle(ctx, cx, cy, r * 0.94);
 }
 
-function drawSri(ctx, cx, cy, R, reveal, bloom, lotus, quiver, spin, motion) {
+function drawSri(ctx, cx, cy, R, reveal, bloom, lotus, quiver, spin, motion, still) {
   bloom = bloom || 0;
   quiver = quiver || 0;
   spin = spin || 0;
@@ -1701,7 +1725,8 @@ function drawSri(ctx, cx, cy, R, reveal, bloom, lotus, quiver, spin, motion) {
   const outerDrift = outerLevel ? drift : 0;
   const innerDrift = innerLevel ? drift : 0;
   // shown is the breath from /audio: the recording's own shape, or a slow wave.
-  const swell = lotus ? 1 + 0.01 * Math.sin(now * 0.00063) + Math.min(1, shown) * 0.045 : 1;
+  // A fixed yantra rests. The swell is the pulse the sitter asked to leave off.
+  const swell = lotus && !still ? 1 + 0.01 * Math.sin(now * 0.00063) + Math.min(1, shown) * 0.045 : 1;
   const eight = stage(reveal, 0.62, 0.78);
   // Two rings: the eight are the inner wheel, breathing and turning counterclockwise.
   // Ajna has one ring, so these eight keep the outer clockwise pace instead.
@@ -1777,8 +1802,8 @@ function drawSri(ctx, cx, cy, R, reveal, bloom, lotus, quiver, spin, motion) {
   // The bindu: always lit, warming as the figure grows, breathing slowly (about 10 s).
   const glow = Math.min(1, reveal / 0.04);
   if (glow > 0) {
-    const wave = 0.5 + 0.5 * Math.sin(now * 0.00063);
-    const breath = lotus ? Math.min(1, wave * 0.65 + Math.min(1, shown) * 0.55) : wave;
+    const wave = still ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.00063);
+    const breath = still ? 0.35 : (lotus ? Math.min(1, wave * 0.65 + Math.min(1, shown) * 0.55) : wave);
     const warmth = 0.45 + 0.55 * ease(reveal);
     // A stark point: a tight, bright halo that falls off quickly, and a crisp core
     // with its own small glow, so the eyes have one clear place to rest.
@@ -2076,8 +2101,21 @@ function targetSitReveal(portion) {
 /* On the home page the figure sits in its own band between the title and the choices,
    so nothing overlaps; anywhere else it glides back to the middle of the screen. */
 let spotNow = null;
+function sitFloor() {
+  let floor = innerHeight;
+  for (const id of ["transport", "caption"]) {
+    const node = document.getElementById(id);
+    if (!node || node.hidden) continue;
+    const box = node.getBoundingClientRect();
+    if (box.height > 2 && box.top > 40) floor = Math.min(floor, box.top);
+  }
+  return floor - 16;
+}
 function homeSpot(w, h, sitting) {
   let target = { cx: w / 2, cy: h / 2, R: window.YantraFigure ? window.YantraFigure.sitRadius(w, h) : Math.min(w, h) * 0.155 };
+  if (sitting && window.YantraFigure && window.YantraFigure.sitFrame) {
+    target = window.YantraFigure.sitFrame(w, h, sitFloor());
+  }
   const mark = document.getElementById("home-mark");
   if (!sitting && mark && document.body.classList.contains("at-home")) {
     const box = mark.getBoundingClientRect();
@@ -2091,6 +2129,7 @@ function homeSpot(w, h, sitting) {
 }
 
 function frame(now) {
+  paintTransport();
   const w = innerWidth;
   const h = innerHeight;
   shown += (level - shown) * 0.08;
@@ -2110,7 +2149,8 @@ function frame(now) {
     cy = placed.cy;
     R = placed.R;
   }
-  const breath = sitting ? 1 + Math.min(1, shown) * 0.03 : 1 + Math.sin(now * 0.00035) * 0.012 + shown * 0.028;
+  const fixedSit = sitting && !watching && sitFixedOn();
+  const breath = fixedSit ? 1 : (sitting ? 1 + Math.min(1, shown) * 0.03 : 1 + Math.sin(now * 0.00035) * 0.012 + shown * 0.028);
   let reveal = 1;
   let fade = 0;
   let name = "sri";
@@ -2254,8 +2294,8 @@ function frame(now) {
     } else {
       window.wheelSpin = window.wheelSpin || 0;
     }
-    drawSri(ctx, cx, cy, R, reveal, bloom, shape, quiver, window.wheelSpin, motion);
-    emanate(ctx, cx, cy, R, now, Math.min(1, reveal / 0.12) * rest);
+    drawSri(ctx, cx, cy, R, reveal, bloom, shape, quiver, window.wheelSpin, motion, fixedSit);
+    emanate(ctx, cx, cy, R, now, fixedSit ? 0 : Math.min(1, reveal / 0.12) * rest);
     if (talkFx) talkMotifs(ctx, cx, cy, R, talkFx);
   } else {
     gold(ctx, 0.9 * (1 - fade), 10 + shown * 16);
@@ -2809,7 +2849,8 @@ function endSitting() {
   const wasSitting = document.body.classList.contains("sitting");
   window.figureReveal = null;
   window.figureEase = false;
-  document.body.classList.remove("sitting", "awake");
+  document.body.classList.remove("sitting", "awake", "audio-live");
+  if (window.series) window.series.status = "Stopped";
   if (wasSitting) dispatchEvent(new Event("yantra:ended"));
   caption.classList.remove("show");
   fetch("/sit", {
@@ -2817,6 +2858,20 @@ function endSitting() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ on: false }),
   }).catch(() => {});
+}
+
+/* The picture folds and the app is here again. Playback is left as it is. */
+function parkSitting() {
+  if (!document.body.classList.contains("sitting")) return;
+  document.body.classList.remove("sitting", "awake");
+  if (window.yantraPark) window.yantraPark();
+}
+
+function resumePicture() {
+  if (document.body.classList.contains("sitting")) return;
+  document.body.classList.add("sitting");
+  caption.classList.add("show");
+  if (window.yantraHold) window.yantraHold();
 }
 
 let draft = [];
@@ -3323,6 +3378,9 @@ function paintTalks() {
 }
 window.paintTalks = paintTalks;
 function showRoom(name) {
+  /* A room change folds the picture. The album or the talk keeps playing. */
+  if (document.body.classList.contains("watching") && typeof window.yantraCloseWatch === "function") window.yantraCloseWatch();
+  if (document.body.classList.contains("sitting")) parkSitting();
   document.body.classList.toggle("at-home", name === "home");
   for (const id of rooms) document.getElementById(id).hidden = id !== name;
   document.getElementById("gate").style.visibility = name ? "hidden" : "";
@@ -3811,6 +3869,8 @@ if (window.YANTRA_WEB) {
     showSegueControls(true);
   }
   function returnToStillness() {
+    const view = window.yantraWatch;
+    if (view && !view.audio.paused) view.audio.pause();
     const fromSegue = segueReturn;
     closeWatch();
     if (!fromSegue) return;
@@ -3924,10 +3984,8 @@ if (window.YANTRA_WEB) {
   });
   addEventListener("online", () => paintSegue());
   function closeWatch() {
-    // Leaving the talk pauses it, and it picks up here next time. A talk is not another sit.
+    // The talk keeps playing in the rest of the app. Stop is what pauses it.
     const fromSegue = segueReturn;
-    const view = window.yantraWatch;
-    if (view && !view.audio.paused) view.audio.pause();
     document.body.classList.remove("watching");
     talkWatch.hidden = true;
     window.yantraWatch = null;
@@ -4167,48 +4225,116 @@ forgetBrightness();
     });
   }
 })();
-(function bindSitFixed() {
-  function toggle() {
-    applySitFixed(sitFixedStore(!sitFixedOn()), true);
-  }
-  const sit = document.getElementById("sit-fixed");
-  const setting = document.getElementById("sit-fixed-setting");
-  if (sit) {
-    sit.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      rouse();
-      toggle();
-    });
-  }
-  if (setting) {
-    setting.addEventListener("click", () => {
-      toggle();
-    });
-  }
-  paintSitFixed(sitFixedOn());
-})();
+function talkElement() {
+  const audio = document.querySelector("#talks-list audio");
+  if (!audio || !audio.getAttribute("src") || audio.ended) return null;
+  return audio;
+}
 
-// Back, restart, next. The web edition moves its own players; the desktop app asks
+function sitTransportLive() {
+  const status = (window.series && window.series.status) || "";
+  return status === "Playing" || status === "Paused" || status === "Starting";
+}
+
+function toggleTalkAudio(audio) {
+  const node = audio || talkElement();
+  if (!node) return;
+  if (node.paused) node.play().catch(() => {});
+  else node.pause();
+  const toggle = document.getElementById("talk-toggle");
+  if (toggle) toggle.textContent = node.paused ? "Play" : "Pause";
+}
+
+function toggleHeldPlayback() {
+  if (document.body.classList.contains("watching")) {
+    const view = window.yantraWatch;
+    toggleTalkAudio(view && view.audio);
+    return true;
+  }
+  if (document.body.classList.contains("sitting") || sitTransportLive()) {
+    const button = document.querySelector('#transport [data-move="pause"]');
+    if (button) button.click();
+    else if (window.yantraTransport && window.yantraTransport.pause) window.yantraTransport.pause();
+    return true;
+  }
+  if (talkElement()) {
+    toggleTalkAudio();
+    return true;
+  }
+  return false;
+}
+
+function paintTransport() {
+  const button = document.querySelector('#transport [data-move="pause"]');
+  const leave = document.getElementById("sit-leave");
+  const status = (window.series && window.series.status) || "";
+  const sitting = document.body.classList.contains("sitting");
+  const watching = document.body.classList.contains("watching");
+  const sitLive = sitTransportLive();
+  const talk = talkElement();
+  const talksRoom = document.getElementById("talks");
+  const talksOpen = !!(talksRoom && !talksRoom.hidden && !sitting && !watching);
+  document.body.classList.toggle("audio-live", sitLive);
+  document.body.classList.toggle("talk-live", !!talk && !watching && !sitting && !talksOpen);
+  if (leave) leave.setAttribute("aria-label", sitting ? "Back" : "The yantra");
+  if (!button) return;
+  let playing = true;
+  if (watching) {
+    const view = window.yantraWatch;
+    playing = !(view && view.audio && view.audio.paused);
+  } else if (sitting || sitLive) {
+    playing = status === "Playing" || status === "Starting" || status === "";
+  } else if (talk) {
+    playing = !talk.paused;
+  }
+  button.classList.toggle("is-paused", !playing);
+  button.setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+// Back, restart, play/pause, next. The web edition moves its own players; the desktop app asks
 // yantra.py, which moves Spotify, mpv or the form it is walking.
 const transport = document.getElementById("transport");
 const moves = window.yantraTransport || {
   back: () => fetch("/move", { method: "POST", body: JSON.stringify({ move: "back" }) }),
   restart: () => fetch("/move", { method: "POST", body: JSON.stringify({ move: "restart" }) }),
+  pause: () => fetch("/move", { method: "POST", body: JSON.stringify({ move: "pause" }) }),
   next: () => fetch("/move", { method: "POST", body: JSON.stringify({ move: "next" }) }),
 };
 transport.hidden = false;
 transport.querySelectorAll("[data-move]").forEach((button) => {
   button.addEventListener("click", () => {
     rouse();
-    moves[button.dataset.move]();
+    if (button.dataset.move === "pause" && !document.body.classList.contains("sitting") && !sitTransportLive() && talkElement()) {
+      toggleTalkAudio();
+      paintTransport();
+      return;
+    }
+    if (button.dataset.move === "pause" && window.series) {
+      const playing = window.series.status === "Playing" || window.series.status === "Starting" || window.series.status === "";
+      window.series.status = playing ? "Paused" : "Playing";
+    }
+    const act = moves[button.dataset.move];
+    if (act) act();
   });
 });
+function typingField(node) {
+  const el = node && node.nodeType === 1 ? node : null;
+  if (!el || !el.closest) return false;
+  return !!el.closest("input, textarea, select, [contenteditable='true']");
+}
+
+/* Space is play and pause wherever a keyboard is attached: a PC, an iPad keyboard,
+   a Bluetooth keyboard. A text field keeps the key. Escape leaves the picture. */
 addEventListener("keydown", (event) => {
   if (event.key === "Escape" && document.body.classList.contains("sitting")) {
     event.preventDefault();
-    endSitting();
+    parkSitting();
+    return;
   }
+  const space = event.key === " " || event.code === "Space" || event.key === "Spacebar" || event.keyCode === 32;
+  if (!space || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  if (typingField(event.target)) return;
+  if (!toggleHeldPlayback()) return;
+  event.preventDefault();
 });
 let wake = 0;
 // A mouse move or a tap shows End sitting for a moment.
@@ -4220,6 +4346,11 @@ function rouse() {
 }
 addEventListener("mousemove", rouse);
 addEventListener("pointerdown", rouse);
+document.getElementById("sit-leave").addEventListener("click", () => {
+  rouse();
+  if (document.body.classList.contains("sitting")) parkSitting();
+  else resumePicture();
+});
 
 fetch("/collection", { cache: "no-store" })
   .then((response) => response.json())
@@ -4268,6 +4399,27 @@ pollNow();
 setInterval(() => {
   if (document.body.classList.contains("sitting")) applyNow();
 }, 250);
+(function bindSitFixed() {
+  function toggle() {
+    applySitFixed(sitFixedStore(!sitFixedOn()), true);
+  }
+  const sit = document.getElementById("sit-fixed");
+  const setting = document.getElementById("sit-fixed-setting");
+  if (sit) {
+    sit.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      rouse();
+      toggle();
+    });
+  }
+  if (setting) {
+    setting.addEventListener("click", () => {
+      toggle();
+    });
+  }
+  paintSitFixed(sitFixedOn());
+})();
 </script>
 </body>
 </html>

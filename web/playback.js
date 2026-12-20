@@ -98,7 +98,9 @@ const tracks = (disc.tracks || []).filter((track) => trackOffered(
         const t = Number(now) || 0;
         const pos = Number(positionNow) || 0;
         const id = sampleKey || "";
-        if (!playing || id !== key) {
+        // A restart jumps the playhead backward on the same song. That is a
+        // new start, not a stall, so it must not walk on to the next song.
+        if (!playing || id !== key || pos + PROGRESS_EPS < position) {
           key = id;
           position = pos;
           at = t;

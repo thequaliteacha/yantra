@@ -211,6 +211,12 @@ assert.strictEqual(P.STALL_MS, 5000);
 
 const watch = P.createProgressWatch(5000);
 assert.deepStrictEqual(watch.sample("spotify:track:maha", 0, true, 1000), { stalled: false, moved: false });
+const restarted = P.createProgressWatch(5000);
+assert.deepStrictEqual(restarted.sample("song", 20, true, 1000), { stalled: false, moved: false });
+assert.deepStrictEqual(restarted.sample("song", 21, true, 2000), { stalled: false, moved: true });
+assert.deepStrictEqual(restarted.sample("song", 0.2, true, 2300), { stalled: false, moved: false }, "restarting the song is not a stall");
+assert.deepStrictEqual(restarted.sample("song", 1.2, true, 3300), { stalled: false, moved: true }, "the song keeps playing after it starts again");
+assert.deepStrictEqual(restarted.sample("song", 1.2, true, 9000), { stalled: true, moved: false });
 assert.deepStrictEqual(watch.sample("spotify:track:maha", 0, true, 4000), { stalled: false, moved: false });
 assert.deepStrictEqual(watch.sample("spotify:track:maha", 0, true, 6000), { stalled: true, moved: false });
 const playing = P.presentState({ playing: true, position: 0 }, { stalled: true, moved: false });
